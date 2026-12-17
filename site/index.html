@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>invariant-scan — foundry invariant tests from your solidity contract</title>
+<meta name="description" content="Open-source tool that turns Solidity risk shapes into Foundry invariant tests. Try the detector in your browser: 11 rules, each finding names the invariant it threatens. Built in public, honest limits.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="invariant-scan">
+<meta property="og:description" content="Foundry invariant tests from your Solidity contract. Try the detector in your browser — nothing you paste leaves the page.">
+<meta property="og:url" content="https://kimloxyz.github.io/">
+<meta property="og:image" content="https://kimloxyz.github.io/assets/hero.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@kimloxyz">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070a0d'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='17' fill='%2345d8e8' text-anchor='middle'%3E%E2%88%80%3C/text%3E%3C/svg%3E">
+<style>
+/* invariant-scan — one spacing scale, one radius family, quiet motion.
+   4px base: 8 12 16 24 32 48 72 104. Sections separated by hairlines,
+   cards only where content is genuinely a unit. */
+:root{
+ --bg:#070a0d;--bg2:#0a0f14;--panel:#0d131a;--panel2:#101922;
+ --line:#1a2631;--line2:#2a3c4c;
+ --tx:#e8f0f5;--mut:#aabcc8;--dim:#8299a9;--cy:#45d8e8;--cy2:#1f8a9c;
+ --crit:#ff7070;--high:#ffa94d;--med:#ffd43b;--ok:#51cf8a;
+ --mono:ui-monospace,'SF Mono',SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace;
+ --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+ --r:14px;--r-sm:9px;
+ --pad:clamp(20px,4vw,32px);
+ --sec:clamp(64px,9vw,104px);
+ --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:var(--sans);
+ font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:#155e6b;color:#fff}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px;border-radius:4px}
+/* thin dark scrollbars everywhere — no white tracks (user feedback) */
+*{scrollbar-width:thin;scrollbar-color:#31566b #090e13}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:#090e13}
+::-webkit-scrollbar-thumb{background:#31566b;border:2px solid #090e13;border-radius:99px}
+::-webkit-scrollbar-thumb:hover{background:var(--cy2)}
+::-webkit-scrollbar-thumb:active{background:var(--cy)}
+::-webkit-scrollbar-corner{background:#090e13}
+a{color:var(--cy);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 var(--pad)}
+section{padding:var(--sec) 0}
+section+section{border-top:1px solid var(--line)}
+main>section:first-child{padding-top:calc(var(--sec)*.82)}
+h1,h2,h3{line-height:1.12;margin:0;font-weight:700;letter-spacing:-.022em;text-wrap:balance}
+h2{font-size:clamp(27px,3.6vw,36px);margin-bottom:16px;max-width:24ch}
+h2.h2sm{font-size:24px}
+h3{font-size:18px;letter-spacing:-.01em}
+p{margin:0 0 16px;color:var(--mut);max-width:70ch;text-wrap:pretty}
+p:last-child{margin-bottom:0}
+.kick{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+ color:var(--cy);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.kick::before{content:"";width:24px;height:1px;background:var(--cy2);flex:none}
+.mono{font-family:var(--mono)}
+.small{font-size:14.5px;color:var(--dim)}
+.note{margin-top:16px}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+ padding:2px 9px;border:1px solid var(--line2);border-radius:99px;color:var(--mut);vertical-align:2px}
+.tag.ship{color:var(--ok);border-color:#1f4d36}.tag.next{color:var(--cy);border-color:var(--cy2)}
+button{font:inherit}
+.btn,.tab,.mini,.copy,#run,#share,nav .links a,.card,.f{transition:
+ background-color .18s var(--ease),border-color .18s var(--ease),
+ color .18s var(--ease),transform .18s var(--ease),box-shadow .18s var(--ease)}
+
+/* ---------- nav ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(7,10,13,.84);
+ backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px);
+ border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;min-height:60px;position:relative}
+.logo{font-family:var(--mono);font-weight:700;color:var(--tx);font-size:15.5px;white-space:nowrap;letter-spacing:-.01em}
+.logo:hover{text-decoration:none}
+.logo b{color:var(--cy)}
+nav .links{display:flex;gap:4px;margin-left:auto;align-items:center}
+nav .links a{color:var(--mut);font-size:14.5px;padding:8px 12px;border-radius:var(--r-sm)}
+nav .links a:hover{color:var(--tx);background:var(--panel2);text-decoration:none}
+nav .links a.gh{color:var(--tx);border:1px solid var(--line2);margin-left:8px}
+nav .links a.gh:hover{border-color:var(--cy2);color:var(--cy)}
+#menu{display:none;margin-left:auto;width:42px;height:42px;border:1px solid var(--line2);
+ background:var(--panel);border-radius:var(--r-sm);cursor:pointer;padding:0}
+#menu span{display:block;width:18px;height:2px;background:var(--tx);margin:5px auto;border-radius:2px;
+ transition:transform .2s var(--ease)}
+#menu[aria-expanded="true"] span:first-child{transform:translateY(3.5px) rotate(45deg)}
+#menu[aria-expanded="true"] span:last-child{transform:translateY(-3.5px) rotate(-45deg)}
+@media(max-width:820px){
+ #menu{display:block}
+ nav .links{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;
+  gap:2px;padding:12px var(--pad) 18px;background:rgba(7,10,13,.97);
+  border-bottom:1px solid var(--line);opacity:0;transform:translateY(-6px);
+  pointer-events:none;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+ nav .links.open{opacity:1;transform:none;pointer-events:auto}
+ nav .links a{padding:13px 12px;font-size:16px}
+ nav .links a.gh{margin:8px 0 0;text-align:center}
+}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+/* NOT cover: the art is 1504x512, and cover scales it by hero height,
+   which dragged the light hood left under the intro text at ~1534px.
+   Fixed-ish width anchored right keeps the subject clear of the text
+   column; the scrim stays near-opaque across that column, then opens. */
+.hero .art{position:absolute;inset:0;background:url(assets/hero.webp) right center/clamp(1504px,100%,1900px) auto no-repeat;opacity:.92;will-change:transform}
+.hero .fog{position:absolute;inset:auto -20% -12% -20%;height:55%;pointer-events:none;
+ background:radial-gradient(60% 100% at 72% 100%,rgba(69,216,232,.10),transparent 70%),
+            radial-gradient(45% 90% at 38% 100%,rgba(160,190,205,.07),transparent 70%);
+ filter:blur(6px);animation:fog 26s ease-in-out infinite alternate}
+@keyframes fog{from{transform:translateX(-2.5%)}to{transform:translateX(2.5%)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,var(--bg) 0%,rgba(7,10,13,.96) 34%,rgba(7,10,13,.88) 52%,rgba(7,10,13,.35) 66%,rgba(7,10,13,.05) 80%),linear-gradient(0deg,var(--bg),transparent 22%),linear-gradient(180deg,var(--bg),transparent 18%)}
+.hero .inner{position:relative;padding:clamp(64px,10vw,112px) 0 clamp(56px,8vw,88px);max-width:560px}
+.hero .inner>*{animation:rise .7s var(--ease) both}
+.hero .inner>*:nth-child(2){animation-delay:.06s}
+.hero .inner>*:nth-child(3){animation-delay:.12s}
+.hero .inner>*:nth-child(4){animation-delay:.18s}
+.hero .inner>*:nth-child(5){animation-delay:.24s}
+.hero .inner>*:nth-child(6){animation-delay:.3s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@media(max-width:1280px){.hero .art{background-size:1360px auto}.hero .inner{max-width:510px}}
+@media(max-width:1080px){
+ .hero .art{opacity:.42}
+ .hero .shade{background:linear-gradient(90deg,rgba(7,10,13,.95) 0%,rgba(7,10,13,.89) 65%,rgba(7,10,13,.74) 100%),linear-gradient(0deg,var(--bg),transparent 22%),linear-gradient(180deg,var(--bg),transparent 18%)}
+}
+@media(max-width:700px){.hero .art{background-size:920px auto;opacity:.3}}
+.hero h1{font-size:clamp(34px,5.2vw,56px)}
+.hero h1 .cy{color:var(--cy)}
+.hero p.lede{font-size:18.5px;margin:24px 0 0;color:#c9d8e2;max-width:52ch}
+.status{font-family:var(--mono);font-size:13.5px;color:var(--mut);border-left:2px solid var(--cy2);
+ padding:4px 0 4px 16px;margin:28px 0 32px;max-width:56ch;line-height:1.75}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:11px;
+ font-weight:600;font-size:15.5px;border:1px solid var(--line2);color:var(--tx);background:rgba(13,19,26,.82)}
+.btn:hover{border-color:var(--cy2);text-decoration:none;transform:translateY(-1px)}
+.btn:active{transform:none}
+.btn.primary{background:var(--cy);color:#04222a;border-color:var(--cy)}
+.btn.primary:hover{background:#6fe3f0;box-shadow:0 8px 28px rgba(69,216,232,.22)}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:20px 24px;
+ margin-top:48px;padding-top:24px;border-top:1px solid var(--line);
+ font-family:var(--mono);font-size:11.5px;line-height:1.5;color:var(--dim)}
+.facts b{color:var(--tx);font-size:16px;display:block;font-weight:600;margin-bottom:3px;letter-spacing:-.01em}
+
+/* ---------- scanner ---------- */
+.demo{margin-top:36px;border:1px solid var(--line2);border-radius:18px;background:var(--panel);
+ overflow:hidden;box-shadow:0 32px 80px rgba(0,0,0,.5),0 0 0 1px rgba(69,216,232,.03)}
+.dbar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:12px 14px;
+ border-bottom:1px solid var(--line);background:var(--bg2)}
+.dots{display:flex;gap:6px;margin:0 10px 0 4px}
+.dots i{width:11px;height:11px;border-radius:50%;background:#22313f;display:block}
+.tab{font-family:var(--mono);font-size:13px;min-height:38px;padding:8px 14px;border-radius:var(--r-sm);
+ border:1px solid transparent;background:none;color:var(--mut);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--tx);background:var(--panel2)}
+.tab[aria-pressed="true"]{background:#132330;border-color:var(--line2);color:var(--cy)}
+#share{margin-left:auto;font-family:var(--mono);font-size:13px;min-height:38px;background:none;
+ border:1px solid var(--line2);color:var(--mut);border-radius:var(--r-sm);padding:8px 14px;cursor:pointer}
+#share:hover{color:var(--cy);border-color:var(--cy2)}
+#run{background:var(--cy);color:#04222a;border:0;font-weight:700;min-height:38px;
+ padding:9px 20px;border-radius:var(--r-sm);cursor:pointer;font-size:14.5px;white-space:nowrap}
+#run:hover{background:#6fe3f0;box-shadow:0 6px 20px rgba(69,216,232,.2)}
+#run:active{transform:scale(.98)}
+.dgrid{display:grid;grid-template-columns:1.08fr .92fr;height:clamp(520px,72vh,640px)}
+.ed{position:relative;display:flex;border-right:1px solid var(--line);min-height:0;min-width:0}
+#gutter{flex:0 0 52px;padding:18px 0;overflow:hidden;text-align:right;font-family:var(--mono);
+ font-size:12.5px;line-height:20px;color:#546a7b;background:#090e13;user-select:none}
+#gutter div{padding-right:12px;height:20px;border-right:3px solid transparent}
+#gutter .critical{color:var(--crit);border-right-color:var(--crit);font-weight:700}
+#gutter .high{color:var(--high);border-right-color:var(--high);font-weight:700}
+#gutter .medium{color:var(--med);border-right-color:var(--med)}
+#code{flex:1;min-width:0;background:#090e13;color:#d5e3ec;border:0;outline:none;resize:none;
+ padding:18px;font-family:var(--mono);font-size:13px;line-height:20px;white-space:pre;overflow:auto;tab-size:4}
+#code:focus{box-shadow:inset 0 0 0 1px var(--cy2)}
+.res{display:flex;flex-direction:column;min-width:0}
+#summary{padding:16px 20px;border-bottom:1px solid var(--line);font-family:var(--mono);
+ font-size:13.5px;color:var(--mut);line-height:1.8}
+#summary b{color:var(--tx);font-size:17px}
+#summary .c{color:var(--crit)}#summary .h{color:var(--high)}
+#summary .m{color:var(--med)}#summary .ok{color:var(--ok)}
+#findings{overflow-y:auto;padding:10px;flex:1;min-height:0}
+.f{border:1px solid transparent;border-radius:12px;color:var(--tx);
+ animation:fin .38s var(--ease) both;animation-delay:calc(var(--i,0)*38ms)}
+@keyframes fin{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.ftoggle{width:100%;text-align:left;background:none;border:0;padding:14px 16px;cursor:pointer;
+ color:inherit;display:block;border-radius:12px}
+.mini{font-family:var(--mono);font-size:12px;min-height:34px;background:#132330;color:var(--cy);
+ border:1px solid var(--line2);border-radius:8px;padding:6px 12px;cursor:pointer;margin-top:12px}
+.mini:hover{border-color:var(--cy2);color:#6fe3f0}
+#shared{border:1px solid var(--cy2);border-radius:var(--r);background:#0a1a20;padding:16px 20px;
+ margin-top:24px;font-family:var(--mono);font-size:13.5px;color:#c9d8e2;
+ display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#shared[hidden]{display:none}
+#shared button{margin-left:auto}
+#chal{padding:16px 18px;border-bottom:1px solid var(--line);background:#0a141b;
+ font-family:var(--mono);font-size:13.5px;color:var(--mut)}
+#chal[hidden]{display:none}
+#chal .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#chal-msg b{color:var(--tx)}
+#chal-msg .done{color:var(--ok);font-weight:700}
+#chal-reset{margin-left:auto}
+.track{height:6px;border-radius:99px;background:#16222d;margin-top:12px;overflow:hidden}
+#chal-fill{height:100%;width:0;background:var(--cy2);border-radius:99px;transition:width .4s var(--ease)}
+#chal-fill.done{background:var(--ok)}
+.f:hover{background:var(--panel2);border-color:var(--line)}
+.f .top{font-family:var(--mono);font-size:12.5px;display:flex;gap:9px;align-items:baseline;flex-wrap:wrap}
+.sev{font-weight:700;letter-spacing:.05em}
+.sev.critical{color:var(--crit)}.sev.high{color:var(--high)}.sev.medium{color:var(--med)}
+.f .loc{color:var(--dim)}
+.f .title{font-weight:650;font-size:15.5px;margin:5px 0 5px;letter-spacing:-.01em}
+.f .inv{font-size:14px;color:var(--mut);line-height:1.55}
+.f .inv span{color:var(--cy);font-family:var(--mono);font-size:12px}
+.f .sketch{display:none;padding:2px 16px 16px}
+.f.open{background:var(--panel2);border-color:var(--line2)}
+.f.open .sketch{display:block;animation:fin .25s var(--ease) both}
+pre{background:#070b0f;border:1px solid var(--line);border-radius:11px;padding:14px 16px;
+ overflow-x:auto;font-family:var(--mono);font-size:12.8px;line-height:1.65;color:#c9dae6;margin:0}
+.clean{padding:36px 24px;color:var(--mut);font-size:15px;animation:fin .35s var(--ease) both}
+.clean b{color:var(--ok);font-family:var(--mono)}
+@media(max-width:900px){
+ .dgrid{grid-template-columns:1fr;height:auto}
+ .ed{border-right:0;border-bottom:1px solid var(--line);height:min(56vh,460px);min-height:320px}
+ #findings{overflow:visible;flex:none}
+}
+@media(max-width:640px){
+ .dots{display:none}
+ .dbar{gap:4px;padding:10px}
+ .tab{padding:8px 11px;font-size:12.5px}
+ #share{margin-left:0}
+ #run{margin-left:auto}
+ #gutter{flex-basis:42px}
+ #code{font-size:12.5px;padding:16px 12px}
+ .btn{flex:1;justify-content:center}
+}
+
+/* ---------- cards / grids ---------- */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:40px}
+@media(max-width:980px){.grid3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:680px){.grid3,.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:26px 24px;
+ background:linear-gradient(180deg,var(--panel),var(--bg2));display:flex;flex-direction:column}
+.card:hover{border-color:var(--line2);transform:translateY(-2px)}
+.card p{font-size:15px;margin:10px 0 0}
+.card .n{font-family:var(--mono);color:var(--cy);font-size:12.5px;margin-bottom:14px;
+ display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.card ul{margin:14px 0 0;padding:0;list-style:none;color:var(--mut);font-size:14.5px}
+.card li{margin:0;padding:7px 0 7px 18px;position:relative;border-top:1px solid var(--line)}
+.card li::before{content:"∀";position:absolute;left:0;color:var(--cy2);font-family:var(--mono);font-size:12px}
+.card pre{margin-top:16px}
+.card blockquote{margin:16px 0 0}
+figure{margin:40px 0 0}
+figure img{width:100%;height:auto;border:1px solid var(--line2);border-radius:var(--r);display:block}
+figcaption{font-size:13.5px;color:var(--dim);margin-top:12px;font-family:var(--mono)}
+
+/* ---------- timeline / journey ---------- */
+.tl{margin-top:44px;border-left:1px solid var(--line2);max-width:820px}
+.season{position:relative;padding:0 0 36px 36px}
+.season:last-child{padding-bottom:4px}
+.season::before{content:"";position:absolute;left:-5.5px;top:6px;width:10px;height:10px;
+ border-radius:50%;background:var(--bg);border:2px solid var(--line2)}
+.season.now::before{border-color:var(--cy);background:var(--cy);box-shadow:0 0 0 5px rgba(69,216,232,.12),0 0 16px rgba(69,216,232,.6)}
+.season h3{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.season .when{font-family:var(--mono);font-size:12px;color:var(--cy);letter-spacing:.08em;text-transform:uppercase}
+.season p{font-size:15.5px;margin-top:8px}
+.log{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin-top:40px}
+.entry{display:grid;grid-template-columns:176px 1fr;gap:28px;padding:28px;
+ border-bottom:1px solid var(--line);background:var(--bg2)}
+.entry:last-child{border-bottom:0}
+@media(max-width:700px){.entry{grid-template-columns:1fr;gap:10px;padding:24px 20px}
+ .entry .d br{display:none}.entry .d{display:flex;gap:8px;flex-wrap:wrap}}
+.entry .d{font-family:var(--mono);font-size:13px;color:var(--cy);line-height:1.7}
+.entry p{font-size:15.5px;margin-bottom:12px}
+blockquote{margin:0 0 14px;padding:2px 0 2px 18px;border-left:2px solid var(--cy2);
+ color:var(--tx);font-size:16.5px;line-height:1.55}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,64px);align-items:start}
+@media(max-width:880px){.split{grid-template-columns:1fr}}
+.install{margin-top:20px;position:relative}
+.install pre{padding-top:50px}
+.copy{position:absolute;top:10px;right:10px;z-index:2;font-family:var(--mono);font-size:12px;
+ min-height:32px;background:#132330;color:var(--cy);border:1px solid var(--line2);
+ border-radius:8px;padding:5px 12px;cursor:pointer}
+.copy:hover{border-color:var(--cy2);color:#6fe3f0}
+footer{border-top:1px solid var(--line);padding:40px 0 56px;
+ color:var(--dim);font-size:14.5px}
+footer .wrap{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center}
+.foot-note{margin-left:auto;font-size:12.5px}
+@media(max-width:700px){.foot-note{margin-left:0;width:100%}}
+
+/* ---------- motion ---------- */
+/* Reveal only once JS confirms it can observe (.js-anim), so no-JS and
+   failed-JS pages are never left blank. */
+.js-anim .rv{opacity:0;transform:translateY(18px);
+ transition:opacity .65s var(--ease),transform .65s var(--ease)}
+.js-anim .rv.in{opacity:1;transform:none}
+.js-anim .rv .card,.js-anim .rv .season,.js-anim .rv .entry{opacity:0}
+.js-anim .rv.in .card,.js-anim .rv.in .season,.js-anim .rv.in .entry{
+ opacity:1;animation:rise .55s var(--ease) backwards}
+.js-anim .rv.in :is(.card,.season,.entry):nth-child(2){animation-delay:.07s}
+.js-anim .rv.in :is(.card,.season,.entry):nth-child(3){animation-delay:.14s}
+.js-anim .rv.in :is(.card,.season,.entry):nth-child(4){animation-delay:.21s}
+.js-anim .rv.in :is(.card,.season,.entry):nth-child(5){animation-delay:.28s}
+.js-anim .rv.in :is(.card,.season,.entry):nth-child(6){animation-delay:.35s}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{transition:none!important;animation:none!important}
+ .rv,.card,.season,.entry,.f{opacity:1!important;transform:none!important}
+}
+
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap">
+ <a class="logo" href="#top"><b>∀</b> invariant-scan</a>
+ <button id="menu" type="button" aria-expanded="false" aria-controls="links" aria-label="Menu"><span></span><span></span></button>
+ <div class="links" id="links">
+  <a href="#try">try it</a><a href="#how">how it works</a><a href="#library">library</a>
+  <a href="#roadmap">roadmap</a><a href="#journey">journey</a>
+  <a class="gh" href="https://github.com/kimloxyz/invariant-scan">github ↗</a>
+ </div>
+</div></nav>
+
+<header class="hero" id="top">
+ <div class="art" id="art" aria-hidden="true"></div><div class="fog" aria-hidden="true"></div><div class="shade"></div>
+ <div class="wrap"><div class="inner">
+  <div class="kick">open source · built in public · day 1: 2026-12-18</div>
+  <h1>Foundry invariant tests, <span class="cy">generated from your contract.</span></h1>
+  <p class="lede">Slither and Aderyn already detect more than this ever will. What they don't hand you is the test — the invariant that should hold, and the handler that tries to break it. That's the part built here — in a day, with an AI agent typing. Proving it's any good is the slower part, and it's happening in public.</p>
+  <div class="status">status, honestly: v0.2.0 — generator, library, mcp server and ci all exist and run. first real measurement: 433 findings on 110,351 lines of openzeppelin, solady, seaport and erc721a, 0 confirmed bugs. the detector is noisy, recall is unmeasured, users: zero. that burn-down is the work now.</div>
+  <div class="btns">
+   <a class="btn primary" href="#try">Try the detector ↓</a>
+   <a class="btn" href="https://github.com/kimloxyz/invariant-scan">Read the code</a>
+  </div>
+  <div class="facts">
+   <span><b>11</b>rules</span><span><b>13 failed / 8 passed</b>generated suite, vulnerable / safe</span>
+   <span><b>21</b>library invariants</span><span><b>0</b>dependencies</span>
+   <span><b>433</b>corpus findings, 0 bugs</span>
+  </div>
+ </div></div>
+</header>
+
+<main class="wrap">
+
+<section id="try" class="rv">
+ <div class="kick">try it in the browser</div>
+ <h2>Paste a contract. See what threatens it.</h2>
+ <p>This is the browser build of the detector — the same 11 rules as <span class="mono">invariant_scan.py</span>, ported to JavaScript and tested to produce identical findings on both examples. It runs entirely on this page; nothing you paste is uploaded. Click a finding to jump to the line, see its test sketch and copy it. Or take the challenge: a rewards pool with 9 findings in it, fixed by editing — it rescans as you type.</p>
+ <div id="shared" hidden></div>
+ <div class="demo">
+  <div class="dbar">
+   <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+   <button class="tab" id="t-vuln" aria-pressed="true">Vulnerable.sol</button>
+   <button class="tab" id="t-safe" aria-pressed="false">Safe.sol</button>
+   <button class="tab" id="t-challenge" aria-pressed="false">challenge: fix it</button>
+   <button class="tab" id="t-yours" aria-pressed="false">your code</button>
+   <button id="share" title="Copies a link with counts and rule ids only — never your code">share result</button>
+   <button id="run">▶ run scan</button>
+  </div>
+  <div id="chal" hidden>
+   <div class="row"><span id="chal-msg" role="status"></span>
+   <button class="mini" id="chal-reset" style="margin-top:0">reset challenge</button></div>
+   <div class="track" aria-hidden="true"><div id="chal-fill"></div></div>
+  </div>
+  <div class="dgrid">
+   <div class="ed">
+    <div id="gutter" aria-hidden="true"></div>
+    <textarea id="code" spellcheck="false" aria-label="Solidity source to scan"></textarea>
+   </div>
+   <div class="res">
+    <div id="summary" role="status"></div>
+    <div id="findings"></div>
+   </div>
+  </div>
+ </div>
+ <p class="small note">A pattern scanner, not an audit. A clean run means “none of these 11 shapes”, nothing more. The <a href="#limits">honest limits</a> are below, in full.</p>
+</section>
+
+<section id="how" class="rv">
+ <div class="kick">how it works</div>
+ <h2>From a warning to a test that can fail</h2>
+ <div class="grid3">
+  <div class="card"><div class="n">01 · detect <span class="tag ship">shipped</span></div>
+   <h3>The shape</h3>
+   <p>Comments and strings are blanked out first, then 11 rules look for code shapes that have broken real protocols. Real output, line 21 of the example above:</p>
+   <pre>[CRITICAL] IS002
+external call before state write
+msg.sender.call{value: amount}("");</pre></div>
+  <div class="card"><div class="n">02 · name the invariant <span class="tag ship">shipped</span></div>
+   <h3>What must always hold</h3>
+   <p>Every finding states why it breaks and the property under threat — not “possible reentrancy”, but:</p>
+   <blockquote>sum of user balances never exceeds assets held, even mid-call</blockquote>
+   <p>That sentence is the part most devs skip writing. It's also the spec for the test.</p></div>
+  <div class="card"><div class="n">03 · generate the test <span class="tag ship">shipped</span></div>
+   <h3>A file you can run</h3>
+   <p><span class="mono">--emit-tests</span> writes the full Foundry suite — handlers, ghost variables, setUp wired, no forge-std needed. Surface-driven, so a clean contract still gets tests:</p>
+   <pre>function invariant_solvency() public {
+  assertGe(
+    token.balanceOf(address(vault)),
+    vault.totalBalances());
+}</pre>
+   <p>Measured with forge 1.11.0: vulnerable example <b>0 passed / 13 failed</b>, defensive rewrite <b>8 passed / 1 skipped</b> — the skip is a signature digest the generator refuses to guess. Both contracts are ours, which is why the corpus number above matters more.</p></div>
+ </div>
+ <figure>
+  <img src="assets/demo.gif" alt="Terminal recording of invariant-scan: 13 findings on the vulnerable example, 0 on the safe one, 11 unit tests passing" loading="lazy">
+  <figcaption>actual commands, actual output — including the “1 files” grammar bug, left in.</figcaption>
+ </figure>
+</section>
+
+<section id="library" class="rv">
+ <div class="kick">the invariant library</div>
+ <h2>“Which invariants does my protocol even have?”</h2>
+ <p>That's the hard question, not running a scanner. Five suites exist — 21 invariants, a vulnerable/safe pair each, 16 tests passing on the safe contracts and 5 of 5 suites red on the vulnerable ones. Teaching contracts, with the gaps named: lending has a fixed price and no liquidation, the bridge a trusted relayer and no proof verification.</p>
+ <div class="grid3">
+  <div class="card"><div class="n">4 invariants · shipped</div><h3>Vault</h3>
+   <ul><li>solvency, even mid-call</li><li>share-price monotonicity</li><li>deposit/withdraw round-trip</li><li>first-depositor inflation</li></ul></div>
+  <div class="card"><div class="n">5 invariants · shipped</div><h3>AMM</h3>
+   <ul><li>k never decreases net of fees</li><li>reserve bounds</li><li>LP share accounting</li></ul></div>
+  <div class="card"><div class="n">5 invariants · shipped</div><h3>Lending</h3>
+   <ul><li>collateral ≥ debt after every path</li><li>no action creates bad debt (no liquidation yet)</li><li>interest accrual bounds</li></ul></div>
+  <div class="card"><div class="n">4 invariants · shipped</div><h3>Staking</h3>
+   <ul><li>rewards never exceed funded amount</li><li>unstake always possible</li><li>epoch accounting</li></ul></div>
+  <div class="card"><div class="n">3 invariants · shipped</div><h3>Bridge</h3>
+   <ul><li>minted ≤ locked</li><li>a nonce executes exactly once</li><li>replay shapes</li></ul></div>
+  <div class="card"><div class="n">not built</div><h3>Start empty</h3>
+   <p><span class="mono" style="color:var(--cy)">--init invariants &lt;type&gt;</span> does not exist. Copying a suite out of <span class="mono">library/</span> works today; scaffolding gets built if a user asks, in an afternoon.</p></div>
+ </div>
+</section>
+
+<section id="mcp" class="rv">
+ <div class="split">
+  <div>
+   <div class="kick">mcp for agents · shipped</div>
+   <h2>Agents write contracts now. Who checks them?</h2>
+   <p>Not the agent's opinion of itself. A read-only MCP server over stdio: source arrives as text, nothing is written, no subprocess runs, and <span class="mono">generate_tests</span> returns the real suite — 423 lines for the vulnerable example above.</p>
+   <p>Policy gates and signed receipts are not built. The demo still owed: an agent writes a vault, the generated tests fail, the agent fixes it until green — recorded for real, failures included, not staged.</p>
+  </div>
+  <div>
+   <pre aria-label="MCP tools, real output">$ python3 scripts/mcp_demo.py
+&lt;- invariant-scan 0.2.0  protocol 2025-03-26
+&lt;- 4 read-only tools: scan_contract,
+   list_rules, explain_finding,
+   generate_tests
+&lt;- 13 findings: 4 critical, 6 high, 3 medium
+&lt;- VulnerableVault.invariant.t.sol:
+   423 lines of Foundry tests, returned
+   as text (nothing written)
+
+read-only · strict schemas · source as
+text only, never a path</pre>
+  </div>
+ </div>
+</section>
+
+<section id="roadmap" class="rv">
+ <div class="kick">roadmap</div>
+   <h2>Code took a day. Proving it won't.</h2>
+  <p>The first roadmap spread this over six seasons and 33 weeks. An AI agent does the typing, so that was theatre — the core was built on day 1 and the plan rewritten around the slow part: noise, recall, foreign contracts, users. Sessions Tuesday, Thursday, Saturday; every number from an actual run that day. Full list in <a href="https://github.com/kimloxyz/invariant-scan/blob/main/ROADMAP.md">ROADMAP.md</a>.</p>
+  <div class="tl">
+   <div class="season now"><h3>1 · Noise burn-down <span class="when">now</span></h3>
+    <p>IS005 and IS008 are 359 of the 433 corpus findings; IS011 was wrong 49 times out of 49. Fix, re-run the pinned corpus, publish the diff — per session, not per season.</p></div>
+   <div class="season"><h3>2 · Recall, measured</h3>
+    <p>A labelled vulnerable corpus, licenses checked, plus an AMM so IS006 stops being untested. Until then: detection power unmeasured, in the README.</p></div>
+   <div class="season"><h3>3 · Contracts we didn't write</h3>
+    <p>The generator has never been pointed at foreign code. Count wired, skipped and won't-compile, fix the top wiring failures. CI also has to run on a real GitHub runner — it hasn't.</p></div>
+   <div class="season"><h3>4 · Pages and cases</h3>
+    <p>One <span class="mono">/invariants/</span> page every Thursday to 2027-03-04, false positives included. A bug gallery where no case appears without a generated test that actually fails on it.</p></div>
+   <div class="season"><h3>5 · One real user</h3>
+    <p>First issue from a stranger, first repo that isn't ours, first bug caught that we didn't plant. None claimed before they happen. v1.0 when earned, with no date attached.</p></div>
+  </div>
+ </section>
+
+<section id="journey" class="rv">
+ <div class="kick">the journey</div>
+ <h2>Day 1, and the correction</h2>
+ <div class="log">
+  <div class="entry"><div class="d">day 1<br>2026-12-18</div><div>
+   <p>Shipped v0.1.0: 322 lines of stdlib Python, 11 rules, each finding carrying the threatened invariant and a test sketch. Vulnerable example 13 findings, defensive rewrite 0, 11 unit tests passing. 500 generated files / 33,500 lines in 784&nbsp;ms median — a throughput number, not a detection claim.</p>
+   <p>What broke: the ERC-4626 rule stayed silent on a vulnerable vault because <span class="mono">totalSupply += amount</span> matched the virtual-offset regex. Caught only because a test demanded every rule fire.</p>
+  </div></div>
+  <div class="entry"><div class="d">day 1, later<br>the pivot</div><div>
+   <blockquote>“bukannya scanner begitu sudah banyak?” — aren't there already plenty of scanners like this?</blockquote>
+   <p>Yes. Slither has real ASTs and dataflow, Aderyn is faster, Mythril does symbolic execution. A 322-line pattern scanner beats none of them. What survives the criticism: those tools stop at the warning. So detection was demoted to the small part inside, and the product became the test, the library, and the MCP server.</p>
+   <p class="small">Nothing shipped in that entry. A pivot is a decision, not a feature.</p>
+  </div></div>
+  <div class="entry"><div class="d">day 1, evening<br>the turbo build</div><div>
+   <p>Then the owner asked why code an AI types should take 33 weeks. It shouldn't. Generator, library, MCP, CI and the corpus all landed the same day: generated suite 0 passed / 13 failed on the vulnerable example, 8 passed / 1 skipped on the safe one; library 16 passing, 5 of 5 suites red on vulnerable.</p>
+   <p>And the number that matters: <b>433 findings on 110,351 lines of OpenZeppelin, Solady, Seaport and ERC721A, 0 confirmed bugs.</b> 49 criticals, wrong 49 times. Published as-is in <span class="mono">corpus/REPORT.md</span>. Code was a day; burning that down is the journey.</p>
+  </div></div>
+ </div>
+</section>
+
+<section id="limits" class="rv">
+ <div class="split">
+  <div>
+   <div class="kick">honest limits</div>
+   <h2>What this is not</h2>
+   <p>Not an audit. Not a Slither replacement. The detector reads code shapes, not semantics: it will miss logic bugs, cross-contract flows, assembly, and anything hidden behind indirection, and it can false-positive on defensive code it doesn't recognize.</p>
+   <p>Generated tests only cover the invariants we know to write, with the standard names we know; skips are unwired invariants, not passes. 2,084 <span class="mono">assembly {</span> blocks in the corpus were invisible. A passing suite is evidence, not proof of safety. Use Slither or Aderyn for detection depth, and a human audit before real money.</p>
+  </div>
+  <div>
+   <div class="kick">run it</div>
+   <h2 class="h2sm">Python 3, nothing to install</h2>
+   <div class="install">
+    <button class="copy" id="copy">copy</button>
+    <pre id="install">git clone https://github.com/kimloxyz/invariant-scan
+cd invariant-scan
+python3 invariant_scan.py examples/Vulnerable.sol \
+    --emit-tests proof/generated/
+python3 invariant_scan.py --json src/
+python3 scripts/mcp_demo.py</pre>
+   </div>
+   <p class="small note">Exit codes: 0 clean at the threshold, 1 findings at or above <span class="mono">--fail-on</span>, 2 bad path. MIT licensed.</p>
+  </div>
+ </div>
+</section>
+
+</main>
+<footer><div class="wrap">
+ <span class="logo"><b>∀</b> invariant-scan</span>
+ <a href="https://github.com/kimloxyz/invariant-scan">github</a>
+ <a href="https://x.com/kimloxyz">@kimloxyz</a>
+ <span class="mono foot-note">day 1: 2026-12-18 · no tracking · numbers from actual runs</span>
+</div></footer>
+
+<script src="assets/scanner.js"></script>
+<script src="assets/landing.js"></script>
+<script>
+"use strict";
+const VULN = "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\ninterface IPool {\n    function getReserves() external view returns (uint112, uint112, uint32);\n}\n\n/// Deliberately vulnerable teaching contract. Do not deploy.\ncontract VulnerableVault {\n    mapping(address => uint256) public balances;\n    address[] public users;\n    address public owner;\n    address public treasury;\n    address public logic;\n    IPool public pool;\n    uint256 public totalSupply;\n    uint256 public totalAssets;\n\n    function withdraw(uint256 amount) external {\n        require(balances[msg.sender] >= amount);\n        msg.sender.call{value: amount}(\"\");\n        balances[msg.sender] -= amount;\n    }\n\n    function adminSweep() external {\n        require(tx.origin == owner);\n        treasury.call{value: address(this).balance}(\"\");\n    }\n\n    function executeLogic(bytes calldata data) external {\n        logic.delegatecall(data);\n    }\n\n    function accrue(uint256 x) external {\n        unchecked {\n            totalAssets += x * 1e18;\n        }\n    }\n\n    function spotPrice() external view returns (uint256) {\n        (uint112 r0, uint112 r1,) = pool.getReserves();\n        return uint256(r1) * 1e18 / uint256(r0);\n    }\n\n    function setTreasury(address next) external {\n        treasury = next;\n    }\n\n    function distribute() external {\n        for (uint256 i = 0; i < users.length; i++) {\n            balances[users[i]] += 1;\n        }\n    }\n\n    function convertToShares(uint256 assets) public view returns (uint256) {\n        return totalSupply == 0 ? assets : assets * totalSupply / totalAssets;\n    }\n\n    function claim(bytes32 hash, uint8 v, bytes32 r, bytes32 s) external {\n        address signer = ecrecover(hash, v, r, s);\n        require(signer == owner);\n        balances[msg.sender] += 1e18;\n    }\n\n    function mint(address to, uint256 amount) external {\n        balances[to] += amount;\n        totalSupply += amount;\n    }\n}\n";
+const SAFE = "// SPDX-License-Identifier: MIT\npragma solidity ^0.8.24;\n\n/// The same surface, written defensively. Scanner should stay quiet.\ncontract SafeVault {\n    mapping(address => uint256) public balances;\n    mapping(address => uint256) public nonces;\n    address[] public users;\n    address public owner;\n    address public treasury;\n    uint256 public totalSupply;\n    uint256 public totalAssets;\n    uint256 public constant MAX_BATCH = 100;\n    bool private entered;\n\n    modifier onlyOwner() {\n        require(msg.sender == owner, \"not owner\");\n        _;\n    }\n\n    modifier nonReentrant() {\n        require(!entered, \"reentered\");\n        entered = true;\n        _;\n        entered = false;\n    }\n\n    function withdraw(uint256 amount) external nonReentrant {\n        require(balances[msg.sender] >= amount);\n        balances[msg.sender] -= amount;\n        (bool ok, ) = msg.sender.call{value: amount}(\"\");\n        require(ok, \"transfer failed\");\n    }\n\n    function setTreasury(address next) external onlyOwner {\n        require(next != address(0), \"zero\");\n        treasury = next;\n    }\n\n    function distribute(uint256 start) external onlyOwner {\n        uint256 end = start + MAX_BATCH;\n        if (end > users.length) end = users.length;\n        for (uint256 i = start; i < end; i++) {\n            balances[users[i]] += 1;\n        }\n    }\n\n    function convertToShares(uint256 assets) public view returns (uint256) {\n        return assets * (totalSupply + 1) / (totalAssets + 1);\n    }\n\n    function claim(bytes32 hash, uint8 v, bytes32 r, bytes32 s, uint256 deadline) external {\n        require(block.timestamp <= deadline, \"expired\");\n        uint256 nonce = nonces[msg.sender]++;\n        bytes32 digest = keccak256(abi.encode(hash, nonce, deadline));\n        address signer = ecrecover(digest, v, r, s);\n        require(signer == owner, \"bad sig\");\n        balances[msg.sender] += 1e18;\n    }\n\n    function mint(address to, uint256 amount) external onlyOwner {\n        balances[to] += amount;\n        totalSupply += amount;\n    }\n}\n";
+const YOURS = "// paste your contract here — it never leaves this page.\n// then hit run scan.\n\n";
+const code = document.getElementById("code"), gutter = document.getElementById("gutter"),
+      box = document.getElementById("findings"), summary = document.getElementById("summary"),
+      chal = document.getElementById("chal"), chalMsg = document.getElementById("chal-msg"),
+      chalFill = document.getElementById("chal-fill");
+const CHALLENGE_TOTAL = scanSolidity(Landing.CHALLENGE).length;
+let marks = {}, mode = "t-vuln", lastFindings = [], lastLines = 0, debounce = 0;
+/* Edits survive tab switches, in memory only — pasted code is never
+   put in storage, a URL, or anywhere else. */
+const buffers = {"t-challenge": Landing.CHALLENGE, "t-yours": YOURS};
+
+function drawGutter(){
+  const n = code.value.split("\n").length;
+  gutter.textContent = "";
+  const frag = document.createDocumentFragment();
+  for(let i=1;i<=n;i++){
+    const d=document.createElement("div"); d.textContent=i;
+    if(marks[i]) d.className=marks[i];
+    frag.appendChild(d);
+  }
+  gutter.appendChild(frag);
+  gutter.scrollTop = code.scrollTop;
+}
+code.addEventListener("scroll", ()=>{ gutter.scrollTop = code.scrollTop; });
+code.addEventListener("input", ()=>{
+  marks={}; drawGutter();
+  if(mode==="t-vuln" || mode==="t-safe"){ mode="t-yours"; setTab(mode); }
+  buffers[mode] = code.value;
+  if(mode==="t-challenge"){           /* live progress, gently */
+    clearTimeout(debounce); debounce = setTimeout(run, 500);
+  }
+});
+code.addEventListener("keydown", e=>{
+  if((e.metaKey||e.ctrlKey) && e.key==="Enter") run();
+});
+
+function el(tag, cls, text){
+  const e=document.createElement(tag);
+  if(cls) e.className=cls;
+  if(text!=null) e.textContent=text;
+  return e;
+}
+/* Clipboard with a fallback for non-secure contexts / old browsers. */
+async function copyText(text, btn, okLabel){
+  const was = btn.textContent;
+  let ok = false;
+  try{ await navigator.clipboard.writeText(text); ok = true; }
+  catch(_){
+    const t = document.createElement("textarea");
+    t.value = text; t.setAttribute("readonly","");
+    t.style.cssText = "position:fixed;opacity:0";
+    document.body.appendChild(t); t.select();
+    try{ ok = document.execCommand("copy"); }catch(__){}
+    t.remove(); btn.focus();
+  }
+  btn.textContent = ok ? okLabel : "copy failed — select it manually";
+  setTimeout(()=>{ btn.textContent = was; }, 1800);
+  return ok;
+}
+function jump(line){
+  const lines = code.value.split("\n");
+  let start = 0;
+  for(let i=0;i<line-1 && i<lines.length;i++) start += lines[i].length + 1;
+  const end = start + (lines[line-1]||"").length;
+  code.focus();
+  code.setSelectionRange(start, end);
+  code.scrollTop = Math.max(0, (line-4)*20);
+  gutter.scrollTop = code.scrollTop;
+}
+function drawChallenge(findings){
+  chal.hidden = mode !== "t-challenge";
+  if(chal.hidden) return null;
+  const st = Landing.challengeStatus(code.value, findings);
+  chalMsg.textContent = "";
+  if(st.solved){
+    chalMsg.append(el("span","done","clean — solved."),
+      document.createTextNode(" All six functions still there, none of the 11 shapes left. That satisfies the scanner, not an audit; the next step is the invariant test."));
+  } else if(st.missing.length){
+    chalMsg.append(el("b",null, st.remaining + " findings remaining"),
+      document.createTextNode(" · missing: " + st.missing.join(", ") + " — deleting a function is not fixing it."));
+  } else if(st.remaining > CHALLENGE_TOTAL){
+    chalMsg.append(el("b",null, st.remaining + " findings"),
+      document.createTextNode(" — " + (st.remaining - CHALLENGE_TOTAL) + " more than you started with. It happens."));
+  } else {
+    chalMsg.append(el("b",null, st.remaining + " of " + CHALLENGE_TOTAL + " findings remaining"),
+      document.createTextNode(" · the modifiers and the batch cap you need are already in the contract."));
+  }
+  const pct = st.solved ? 100
+    : Math.max(0, Math.min(100, (CHALLENGE_TOTAL - st.remaining) / CHALLENGE_TOTAL * 100));
+  chalFill.style.width = pct + "%";
+  chalFill.className = st.solved ? "done" : "";
+  return st;
+}
+function run(){
+  const t0 = performance.now();
+  const findings = scanSolidity(code.value);
+  const ms = Math.max(0.1, performance.now()-t0).toFixed(1);
+  lastFindings = findings;
+  lastLines = code.value.split("\n").length;
+  marks = {};
+  const rank = {critical:3, high:2, medium:1};
+  for(const f of findings)
+    if(!marks[f.line] || rank[f.severity] > rank[marks[f.line]]) marks[f.line]=f.severity;
+  drawGutter();
+  const st = drawChallenge(findings);
+
+  const c = s => findings.filter(f=>f.severity===s).length;
+  summary.textContent = "";
+  summary.append(el("b", null, findings.length + (findings.length===1?" finding":" findings")),
+                 document.createTextNode("  ·  " + lastLines + " lines  ·  " + ms + " ms"));
+  if(findings.length){
+    summary.append(document.createElement("br"));
+    if(c("critical")) summary.append(el("span","c", c("critical")+" critical  "));
+    if(c("high")) summary.append(el("span","h", c("high")+" high  "));
+    if(c("medium")) summary.append(el("span","m", c("medium")+" medium"));
+  }
+  box.textContent = "";
+  if(!findings.length){
+    const d = el("div","clean");
+    d.append(el("b",null,"0 findings."),
+      document.createTextNode(st && st.missing.length
+        ? " But " + st.missing.join(", ") + " " + (st.missing.length===1?"is":"are") + " gone, so the challenge is not solved yet."
+        : " None of the 11 shapes are in this code. That is all it means — logic bugs, cross-contract flows and assembly are invisible to a pattern scanner."));
+    box.appendChild(d); return;
+  }
+  findings.forEach((f,i)=>{
+    const card = el("div","f");
+    card.style.setProperty("--i", Math.min(i,12));
+    const tog = el("button","ftoggle"); tog.type="button";
+    tog.setAttribute("aria-expanded","false");
+    const top = el("div","top");
+    top.append(el("span","sev "+f.severity, f.severity.toUpperCase()),
+               el("span",null,f.rule), el("span","loc","line "+f.line));
+    const inv = el("div","inv");
+    inv.append(el("span",null,"invariant  "), document.createTextNode(f.invariant));
+    tog.append(top, el("div","title",f.title), inv);
+    const sketch = el("div","sketch");
+    const why = el("p","inv"); why.style.margin="0 0 10px";
+    why.append(el("span",null,"why  "), document.createTextNode(f.why));
+    const copy = el("button","mini","copy foundry sketch"); copy.type="button";
+    copy.addEventListener("click", ()=>copyText(Landing.sketchText(f), copy, "sketch copied"));
+    sketch.append(why, el("pre",null,f.snippet+"\n\n// foundry sketch\n"+f.foundry), copy);
+    tog.addEventListener("click", ()=>{
+      const was = card.classList.contains("open");
+      box.querySelectorAll(".f.open").forEach(x=>{
+        x.classList.remove("open");
+        x.querySelector(".ftoggle").setAttribute("aria-expanded","false");
+      });
+      if(!was){ card.classList.add("open"); tog.setAttribute("aria-expanded","true"); }
+      jump(f.line);
+    });
+    card.append(tog, sketch);
+    box.appendChild(card);
+  });
+}
+function setTab(id){
+  for(const t of document.querySelectorAll(".tab"))
+    t.setAttribute("aria-pressed", t.id===id ? "true" : "false");
+}
+function load(id, src){ mode = id; setTab(id); code.value = src; code.scrollTop = 0; run(); }
+document.getElementById("t-vuln").addEventListener("click", ()=>load("t-vuln", VULN));
+document.getElementById("t-safe").addEventListener("click", ()=>load("t-safe", SAFE));
+document.getElementById("t-challenge").addEventListener("click", ()=>load("t-challenge", buffers["t-challenge"]));
+document.getElementById("t-yours").addEventListener("click", ()=>{ load("t-yours", buffers["t-yours"]); code.focus(); });
+document.getElementById("chal-reset").addEventListener("click", ()=>{
+  buffers["t-challenge"] = Landing.CHALLENGE;
+  load("t-challenge", Landing.CHALLENGE);
+});
+document.getElementById("run").addEventListener("click", run);
+document.getElementById("share").addEventListener("click", e=>{
+  run();   /* share what is on screen, not a stale scan */
+  const s = Landing.summarize(lastFindings, lastLines);
+  const hash = Landing.encodeShare(s);      /* counts + rule ids only */
+  history.replaceState(null, "", hash);
+  const url = location.href.split("#")[0] + hash;
+  copyText(Landing.shareText(s, url), e.currentTarget, "copied — counts only, no code");
+});
+document.getElementById("copy").addEventListener("click", e=>{
+  copyText(document.getElementById("install").textContent, e.currentTarget, "copied");
+});
+/* A shared link carries a summary, not code and not proof. Say so. */
+(function(){
+  const s = Landing.decodeShare(location.hash);
+  if(!s) return;
+  const b = document.getElementById("shared");
+  const rules = Object.keys(s.rules).map(r=>s.rules[r]>1 ? r+" x"+s.rules[r] : r).join(" ");
+  b.append(el("span",null,
+    "shared summary (unverified — the code is not in the link): " +
+    s.total + (s.total===1?" finding":" findings") + " on " + s.lines + " lines" +
+    (s.total ? " · " + [s.critical && s.critical+" critical", s.high && s.high+" high",
+                        s.medium && s.medium+" medium"].filter(Boolean).join(", ") +
+               (rules ? " · " + rules : "") : " · none of the 11 shapes, which is not an audit") +
+    ". Run your own below."));
+  const x = el("button","mini","dismiss"); x.type="button"; x.style.marginTop="0";
+  x.addEventListener("click", ()=>{
+    b.hidden = true;
+    history.replaceState(null, "", location.pathname + location.search);
+  });
+  b.appendChild(x); b.hidden = false;
+})();
+load("t-vuln", VULN);
+
+/* nav menu (mobile) */
+(function(){
+  const b=document.getElementById("menu"), l=document.getElementById("links");
+  const set=o=>{ b.setAttribute("aria-expanded",o); l.classList.toggle("open",o==="true"); };
+  b.addEventListener("click",()=>set(b.getAttribute("aria-expanded")!=="true"?"true":"false"));
+  l.addEventListener("click",e=>{ if(e.target.closest("a")) set("false"); });
+  addEventListener("keydown",e=>{ if(e.key==="Escape") set("false"); });
+})();
+/* reveal + gentle hero parallax, both off for reduced motion.
+   No count-up: the hero numbers include "13 failed / 8 passed" and
+   "433 findings, 0 bugs" — animating them would be decoration on
+   numbers that are meant to be read plainly. */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){
+  document.documentElement.classList.add("js-anim");
+  const io = new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); }
+  }), {threshold:.06, rootMargin:"0px 0px -40px"});
+  document.querySelectorAll(".rv").forEach(s=>io.observe(s));
+  const art = document.getElementById("art"); let tick=false;
+  addEventListener("scroll", ()=>{
+    if(tick) return; tick=true;
+    requestAnimationFrame(()=>{
+      art.style.transform = "translateY(" + (Math.min(scrollY,700)*.14) + "px) scale(1.06)";
+      tick=false;
+    });
+  }, {passive:true});
+  art.style.transform = "scale(1.06)";
+} else document.querySelectorAll(".rv").forEach(s=>s.classList.add("in"));
+</script>
+</body>
+</html>

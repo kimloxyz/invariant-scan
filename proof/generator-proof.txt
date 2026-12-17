@@ -1,0 +1,157 @@
+invariant-scan generator proof
+date: 2026-12-17 22:28:26 UTC
+forge: forge Version: 1.11.0
+
+$ python3 invariant_scan.py examples/Vulnerable.sol examples/Safe.sol --emit-tests proof/generated/
+examples/Vulnerable.sol: 13 findings -> proof/generated/VulnerableVault.invariant.t.sol (12 wired tests, 2 invariants, 0 skipped TODOs)
+examples/Safe.sol: 0 findings -> proof/generated/SafeVault.invariant.t.sol (8 wired tests, 2 invariants, 0 skipped TODOs)
+
+==================================================================
+Vulnerable: $ forge test --fuzz-seed 0x1   (expected exit 1)
+==================================================================
+Compiling 2 files with Solc 0.8.24
+Solc 0.8.24 finished in 145.19ms
+Compiler run successful with warnings:
+Warning (9302): Return value of low-level calls not used.
+  --> examples/Vulnerable.sol:21:9:
+   |
+21 |         msg.sender.call{value: amount}("");
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (9302): Return value of low-level calls not used.
+  --> examples/Vulnerable.sol:27:9:
+   |
+27 |         treasury.call{value: address(this).balance}("");
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Warning (9302): Return value of low-level calls not used.
+  --> examples/Vulnerable.sol:31:9:
+   |
+31 |         logic.delegatecall(data);
+   |         ^^^^^^^^^^^^^^^^^^^^^^^^
+
+{"timestamp":1797546506,"event":"failure","invariant":"invariant_supplyMatchesOwnerMints","target":"proof/generated/VulnerableVault.invariant.t.sol:VulnerableVaultInvariantTest","reason":"IS011: supply moved without the owner (got 801202217685635942, want 801202217685635939)"}
+{"timestamp":1797546506,"event":"failure","invariant":"invariant_treasuryNeverZero","target":"proof/generated/VulnerableVault.invariant.t.sol:VulnerableVaultInvariantTest","reason":"IS007: treasury reached address(0)"}
+
+Ran 13 tests for proof/generated/VulnerableVault.invariant.t.sol:VulnerableVaultInvariantTest
+[FAIL: IS011: supply moved without the owner (got 801202217685635942, want 801202217685635939)] invariant_supplyMatchesOwnerMints
+	[Sequence] (original: 3, shrunk: 2)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[proof/generated/VulnerableVault.invariant.t.sol:VulnerableVaultHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=ownerMint(uint256) args=[363481960551815251945962924583801202217685635938 [3.634e47]]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[proof/generated/VulnerableVault.invariant.t.sol:VulnerableVaultHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=strangerMint(uint256) args=[2]
+
+[FAIL: IS007: treasury reached address(0)] invariant_treasuryNeverZero
+	[Sequence] (original: 4, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[proof/generated/VulnerableVault.invariant.t.sol:VulnerableVaultHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=tryZeroTreasury() args=[]
+
+VulnerableVaultInvariantTest invariants: 2/2 invariants broken
+[FAIL: IS011: supply moved without the owner (got 801202217685635942, want 801202217685635939)] invariant_supplyMatchesOwnerMints
+[FAIL: IS007: treasury reached address(0)] invariant_treasuryNeverZero
+2 invariant failure(s) persisted to cache/invariant/failures/VulnerableVaultInvariantTest — rerun to shrink
+ VulnerableVaultInvariantTest invariants (runs: 32, calls: 35, reverts: 0)
+
+╭------------------------+-----------------+-------+---------+----------╮
+| Contract               | Selector        | Calls | Reverts | Discards |
++=======================================================================+
+| VulnerableVaultHandler | ownerMint       | 7     | 0       | 0        |
+|------------------------+-----------------+-------+---------+----------|
+| VulnerableVaultHandler | rotateTreasury  | 9     | 0       | 0        |
+|------------------------+-----------------+-------+---------+----------|
+| VulnerableVaultHandler | strangerMint    | 9     | 0       | 0        |
+|------------------------+-----------------+-------+---------+----------|
+| VulnerableVaultHandler | tryZeroTreasury | 10    | 0       | 0        |
+╰------------------------+-----------------+-------+---------+----------╯
+
+[FAIL: IS001: balance debited although the payout failed (got 1000000000000000000, want 2000000000000000000)] test_IS001_failedPayoutMustNotDebit() (gas: 412804)
+[FAIL: IS002: balance still showed the pre-withdraw value mid-payout (got 2000000000000000000, want 1000000000000000000)] test_IS002_balanceDebitedBeforePayout() (gas: 724145)
+[FAIL: IS003: adminSweep() accepted tx.origin as authorization] test_IS003_txOriginCannotAuth_adminSweep() (gas: 40189)
+[FAIL: IS004: a stranger delegatecalled foreign code and rewrote owner] test_IS004_strangerCannotDelegatecall_executeLogic() (gas: 156156)
+[FAIL: IS005: accrue(uint256) accepted the maximum uint through unchecked math] test_IS005_extremeInputReverts_accrue() (gas: 56045)
+[FAIL: IS006: price moved more than 2% when reserves moved in one block (got 100000000000000000000, limit 1020000000000000000)] test_IS006_priceCannotMoveInOneBlock_spotPrice() (gas: 343721)
+[FAIL: IS007: setTreasury(address) accepted address(0)] test_IS007_zeroAddressReverts_setTreasury() (gas: 38903)
+[FAIL: IS008: distribute() gas grows with the array (1000 entries) (got 24904762, limit 6000000)] test_IS008_loopGasBounded_distribute() (gas: 26241570)
+[FAIL: IS009: a 1e18 deposit mints 0 shares after a 1e18 donation] test_IS009_firstDepositorCannotRoundVictimToZero() (gas: 28822)
+[FAIL: IS010: the same signature executed twice] test_IS010_signatureReplayReverts_claim() (gas: 101741)
+[FAIL: IS011: a stranger called mint(address,uint256)] test_IS011_strangerCannot_mint() (gas: 76627)
+[FAIL: IS011: a stranger called setTreasury(address)] test_IS011_strangerCannot_setTreasury() (gas: 36340)
+Suite result: FAILED. 0 passed; 13 failed; 0 skipped; finished in 205.58ms (217.80ms CPU time)
+
+Ran 1 test suite in 207.92ms (205.58ms CPU time): 0 tests passed, 13 failed, 0 skipped (13 total tests)
+
+Failing tests:
+Encountered 13 failing tests in proof/generated/VulnerableVault.invariant.t.sol:VulnerableVaultInvariantTest
+[FAIL: IS011: supply moved without the owner (got 801202217685635942, want 801202217685635939)] invariant_supplyMatchesOwnerMints
+	[Sequence] (original: 3, shrunk: 2)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[proof/generated/VulnerableVault.invariant.t.sol:VulnerableVaultHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=ownerMint(uint256) args=[363481960551815251945962924583801202217685635938 [3.634e47]]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[proof/generated/VulnerableVault.invariant.t.sol:VulnerableVaultHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=strangerMint(uint256) args=[2]
+
+[FAIL: IS007: treasury reached address(0)] invariant_treasuryNeverZero
+	[Sequence] (original: 4, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[proof/generated/VulnerableVault.invariant.t.sol:VulnerableVaultHandler]0x2e234DAe75C793f67A35089C9d99245E1C58470b calldata=tryZeroTreasury() args=[]
+
+VulnerableVaultInvariantTest invariants: 2/2 invariants broken
+[FAIL: IS011: supply moved without the owner (got 801202217685635942, want 801202217685635939)] invariant_supplyMatchesOwnerMints
+[FAIL: IS007: treasury reached address(0)] invariant_treasuryNeverZero
+2 invariant failure(s) persisted to cache/invariant/failures/VulnerableVaultInvariantTest — rerun to shrink
+ VulnerableVaultInvariantTest invariants (runs: 32, calls: 35, reverts: 0)
+[FAIL: IS001: balance debited although the payout failed (got 1000000000000000000, want 2000000000000000000)] test_IS001_failedPayoutMustNotDebit() (gas: 412804)
+[FAIL: IS002: balance still showed the pre-withdraw value mid-payout (got 2000000000000000000, want 1000000000000000000)] test_IS002_balanceDebitedBeforePayout() (gas: 724145)
+[FAIL: IS003: adminSweep() accepted tx.origin as authorization] test_IS003_txOriginCannotAuth_adminSweep() (gas: 40189)
+[FAIL: IS004: a stranger delegatecalled foreign code and rewrote owner] test_IS004_strangerCannotDelegatecall_executeLogic() (gas: 156156)
+[FAIL: IS005: accrue(uint256) accepted the maximum uint through unchecked math] test_IS005_extremeInputReverts_accrue() (gas: 56045)
+[FAIL: IS006: price moved more than 2% when reserves moved in one block (got 100000000000000000000, limit 1020000000000000000)] test_IS006_priceCannotMoveInOneBlock_spotPrice() (gas: 343721)
+[FAIL: IS007: setTreasury(address) accepted address(0)] test_IS007_zeroAddressReverts_setTreasury() (gas: 38903)
+[FAIL: IS008: distribute() gas grows with the array (1000 entries) (got 24904762, limit 6000000)] test_IS008_loopGasBounded_distribute() (gas: 26241570)
+[FAIL: IS009: a 1e18 deposit mints 0 shares after a 1e18 donation] test_IS009_firstDepositorCannotRoundVictimToZero() (gas: 28822)
+[FAIL: IS010: the same signature executed twice] test_IS010_signatureReplayReverts_claim() (gas: 101741)
+[FAIL: IS011: a stranger called mint(address,uint256)] test_IS011_strangerCannot_mint() (gas: 76627)
+[FAIL: IS011: a stranger called setTreasury(address)] test_IS011_strangerCannot_setTreasury() (gas: 36340)
+
+Encountered a total of 13 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 13 failed tests
+
+Fuzz seed: 0x1 (use `--fuzz-seed` to reproduce)
+[forge exit 1, expected 1]
+
+==================================================================
+Safe: $ forge test --fuzz-seed 0x1   (expected exit 0)
+==================================================================
+Compiling 2 files with Solc 0.8.24
+Solc 0.8.24 finished in 112.91ms
+Compiler run successful!
+
+Ran 9 tests for proof/generated/SafeVault.invariant.t.sol:SafeVaultInvariantTest
+[PASS]
+SafeVaultInvariantTest invariants:
+[PASS] invariant_supplyMatchesOwnerMints
+[PASS] invariant_treasuryNeverZero
+ SafeVaultInvariantTest invariants (runs: 32, calls: 1024, reverts: 0)
+
+╭------------------+-----------------+-------+---------+----------╮
+| Contract         | Selector        | Calls | Reverts | Discards |
++=================================================================+
+| SafeVaultHandler | ownerMint       | 253   | 0       | 0        |
+|------------------+-----------------+-------+---------+----------|
+| SafeVaultHandler | rotateTreasury  | 240   | 0       | 0        |
+|------------------+-----------------+-------+---------+----------|
+| SafeVaultHandler | strangerMint    | 272   | 0       | 0        |
+|------------------+-----------------+-------+---------+----------|
+| SafeVaultHandler | tryZeroTreasury | 259   | 0       | 0        |
+╰------------------+-----------------+-------+---------+----------╯
+
+[PASS] test_IS001_failedPayoutMustNotDebit() (gas: 388971)
+[PASS] test_IS002_balanceDebitedBeforePayout() (gas: 652847)
+[PASS] test_IS007_zeroAddressReverts_setTreasury() (gas: 35829)
+[PASS] test_IS008_loopGasBounded_distribute() (gas: 3825218)
+[PASS] test_IS009_firstDepositorCannotRoundVictimToZero() (gas: 28382)
+[SKIP] test_IS010_signatureReplayReverts_claim() (gas: 0)
+[PASS] test_IS011_strangerCannot_mint() (gas: 33851)
+[PASS] test_IS011_strangerCannot_setTreasury() (gas: 33187)
+Suite result: ok. 8 passed; 0 failed; 1 skipped; finished in 71.16ms (74.10ms CPU time)
+
+Ran 1 test suite in 73.13ms (71.16ms CPU time): 8 tests passed, 0 failed, 1 skipped (9 total tests)
+[forge exit 0, expected 0]
+
+PROOF OK: generated suite fails on Vulnerable, passes on Safe.
+Skipped tests above are unwired invariants (see the TODO in the
+generated file), not passes.

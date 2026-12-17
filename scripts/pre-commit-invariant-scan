@@ -1,0 +1,9 @@
+#!/bin/sh
+# pre-commit entry point. language: script runs this file from the cloned
+# invariant-scan repo while the working directory is the user's repo, so
+# resolve the scanner relative to this script, never to the cwd.
+# Filenames (and any args: from .pre-commit-config.yaml) pass straight
+# through; exit code is the scanner's: 0 clean, 1 findings, 2 bad path.
+set -eu
+here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+exec "${PYTHON:-python3}" "$here/../invariant_scan.py" "$@"

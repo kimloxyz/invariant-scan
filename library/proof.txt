@@ -1,0 +1,430 @@
+invariant-scan library proof — real forge output, 2026-12-17 22:24 UTC
+forge Version: 1.11.0
+solc 0.8.24, invariant runs=128 depth=32, fuzz seed fixed for reproducibility
+
+==================================================================
+1) forge test --fuzz-seed 0x1234   (safe suites + deterministic attack proofs)
+==================================================================
+Compiling 22 files with Solc 0.8.24
+Solc 0.8.24 finished in 2.76s
+Compiler run successful!
+
+Ran 2 tests for tests/Bridge.t.sol:BridgeProofTest
+[PASS] test_safe_replayReverts() (gas: 2216626)
+[PASS] test_vulnerable_replayMintsThrice() (gas: 2281091)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 8.96ms (1.01ms CPU time)
+
+Ran 2 tests for tests/Staking.t.sol:StakingProofTest
+[PASS] test_safe_secondClaimPaysZero() (gas: 2168312)
+[PASS] test_vulnerable_doubleClaim() (gas: 2144651)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 8.95ms (992.99µs CPU time)
+
+Ran 2 tests for tests/AMM.t.sol:AMMProofTest
+[PASS] test_safe_roundTripCostsAndKGrows() (gas: 2627918)
+[PASS] test_vulnerable_roundTripPrintsMoney() (gas: 2611142)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 9.04ms (1.11ms CPU time)
+
+Ran 1 test for tests/Bridge.t.sol:SafeBridgeInvariantTest
+[PASS]
+SafeBridgeInvariantTest invariants:
+[PASS] invariant_accounting
+[PASS] invariant_mintedNeverExceedsLocked
+[PASS] invariant_nonceExecutesOnce
+ SafeBridgeInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭---------------+----------+-------+---------+----------╮
+| Contract      | Selector | Calls | Reverts | Discards |
++=======================================================+
+| BridgeHandler | lock     | 2085  | 0       | 0        |
+|---------------+----------+-------+---------+----------|
+| BridgeHandler | relay    | 2011  | 0       | 0        |
+╰---------------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.25s (1.25s CPU time)
+
+Ran 3 tests for tests/Lending.t.sol:LendingProofTest
+[PASS] test_safe_interestOnlyGrows() (gas: 2305917)
+[PASS] test_safe_secondBorrowReverts() (gas: 2290393)
+[PASS] test_vulnerable_borrowLimitTwice() (gas: 2327096)
+Suite result: ok. 3 passed; 0 failed; 0 skipped; finished in 1.15ms (971.81µs CPU time)
+
+Ran 1 test for tests/Lending.t.sol:SafeLendingInvariantTest
+[PASS]
+SafeLendingInvariantTest invariants:
+[PASS] invariant_collateralAccounting
+[PASS] invariant_debtAccounting
+[PASS] invariant_interestMonotonic
+[PASS] invariant_noActionCreatesBadDebt
+[PASS] invariant_solvency
+ SafeLendingInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭----------------+--------------------+-------+---------+----------╮
+| Contract       | Selector           | Calls | Reverts | Discards |
++==================================================================+
+| LendingHandler | borrow             | 832   | 0       | 0        |
+|----------------+--------------------+-------+---------+----------|
+| LendingHandler | depositCollateral  | 857   | 0       | 0        |
+|----------------+--------------------+-------+---------+----------|
+| LendingHandler | repay              | 814   | 0       | 0        |
+|----------------+--------------------+-------+---------+----------|
+| LendingHandler | warp               | 757   | 0       | 0        |
+|----------------+--------------------+-------+---------+----------|
+| LendingHandler | withdrawCollateral | 836   | 0       | 0        |
+╰----------------+--------------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.98s (1.97s CPU time)
+
+Ran 2 tests for tests/Vault.t.sol:VaultProofTest
+[PASS] test_safe_victimKeepsDeposit() (gas: 1539112)
+[PASS] test_vulnerable_victimGetsZeroShares() (gas: 1488044)
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 659.46µs (518.59µs CPU time)
+
+Ran 1 test for tests/Vault.t.sol:SafeVaultInvariantTest
+[PASS]
+SafeVaultInvariantTest invariants:
+[PASS] invariant_noZeroShareDeposit
+[PASS] invariant_sharePriceMonotonic
+[PASS] invariant_solvency
+[PASS] invariant_supplyAccounting
+ SafeVaultInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭--------------+----------+-------+---------+----------╮
+| Contract     | Selector | Calls | Reverts | Discards |
++======================================================+
+| VaultHandler | deposit  | 1360  | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| VaultHandler | donate   | 1368  | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| VaultHandler | redeem   | 1368  | 0       | 0        |
+╰--------------+----------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.05s (2.04s CPU time)
+
+Ran 1 test for tests/AMM.t.sol:SafeAMMInvariantTest
+[PASS]
+SafeAMMInvariantTest invariants:
+[PASS] invariant_kNeverDecreasesOnSwap
+[PASS] invariant_lpSupplyAccounting
+[PASS] invariant_noFreeTokens
+[PASS] invariant_poolNeverDrained
+[PASS] invariant_reservesMatchBalances
+ SafeAMMInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭------------+-----------------+-------+---------+----------╮
+| Contract   | Selector        | Calls | Reverts | Discards |
++===========================================================+
+| AMMHandler | addLiquidity    | 830   | 0       | 0        |
+|------------+-----------------+-------+---------+----------|
+| AMMHandler | removeLiquidity | 817   | 0       | 0        |
+|------------+-----------------+-------+---------+----------|
+| AMMHandler | roundTrip       | 842   | 0       | 0        |
+|------------+-----------------+-------+---------+----------|
+| AMMHandler | swapXForY       | 805   | 0       | 0        |
+|------------+-----------------+-------+---------+----------|
+| AMMHandler | swapYForX       | 802   | 0       | 0        |
+╰------------+-----------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 2.24s (2.24s CPU time)
+
+Ran 1 test for tests/Staking.t.sol:SafeStakingInvariantTest
+[PASS]
+SafeStakingInvariantTest invariants:
+[PASS] invariant_noDoubleClaim
+[PASS] invariant_rewardsConserved
+[PASS] invariant_stakeAccounting
+[PASS] invariant_unstakeAlwaysPossible
+ SafeStakingInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭----------------+------------+-------+---------+----------╮
+| Contract       | Selector   | Calls | Reverts | Discards |
++==========================================================+
+| StakingHandler | claimTwice | 1012  | 0       | 0        |
+|----------------+------------+-------+---------+----------|
+| StakingHandler | stake      | 1081  | 0       | 0        |
+|----------------+------------+-------+---------+----------|
+| StakingHandler | unstake    | 1018  | 0       | 0        |
+|----------------+------------+-------+---------+----------|
+| StakingHandler | warp       | 985   | 0       | 0        |
+╰----------------+------------+-------+---------+----------╯
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 1.20s (1.20s CPU time)
+
+Ran 10 test suites in 2.48s (8.75s CPU time): 16 tests passed, 0 failed, 0 skipped (16 total tests)
+exit code: 0
+
+==================================================================
+2) forge test --profile vulnerable --fuzz-seed 0x1234
+   SAME suites vs vulnerable contracts. RED IS THE PROOF:
+   the fuzzer finds each planted bug on its own.
+==================================================================
+Compiling 18 files with Solc 0.8.24
+Solc 0.8.24 finished in 2.15s
+Compiler run successful!
+{"timestamp":1797546297,"event":"failure","invariant":"invariant_mintedNeverExceedsLocked","target":"proof-vulnerable/VulnerableProof.sol:VulnerableBridgeInvariantTest","reason":"minted more than locked"}
+{"timestamp":1797546297,"event":"failure","invariant":"invariant_nonceExecutesOnce","target":"proof-vulnerable/VulnerableProof.sol:VulnerableBridgeInvariantTest","reason":"a nonce executed twice"}
+{"timestamp":1797546297,"event":"failure","invariant":"invariant_kNeverDecreasesOnSwap","target":"proof-vulnerable/VulnerableProof.sol:VulnerableAMMInvariantTest","reason":"k decreased on a swap"}
+{"timestamp":1797546297,"event":"failure","invariant":"invariant_noFreeTokens","target":"proof-vulnerable/VulnerableProof.sol:VulnerableAMMInvariantTest","reason":"round trip profited"}
+{"timestamp":1797546297,"event":"failure","invariant":"invariant_noActionCreatesBadDebt","target":"proof-vulnerable/VulnerableProof.sol:VulnerableLendingInvariantTest","reason":"an action created debt past the limit"}
+{"timestamp":1797546297,"event":"failure","invariant":"invariant_noDoubleClaim","target":"proof-vulnerable/VulnerableProof.sol:VulnerableStakingInvariantTest","reason":"second claim in one block paid out"}
+{"timestamp":1797546297,"event":"failure","invariant":"invariant_unstakeAlwaysPossible","target":"proof-vulnerable/VulnerableProof.sol:VulnerableStakingInvariantTest","reason":"unstake reverted with stake present"}
+
+Ran 1 test for proof-vulnerable/VulnerableProof.sol:VulnerableBridgeInvariantTest
+[FAIL: minted more than locked] invariant_mintedNeverExceedsLocked
+	[Sequence] (original: 5, shrunk: 3)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[bridge/BridgeHandler.sol:BridgeHandler]0xa0Cb889707d426A7A386870A03bc70d1b0697598 calldata=lock(uint256,uint256) args=[0, 0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[bridge/BridgeHandler.sol:BridgeHandler]0xa0Cb889707d426A7A386870A03bc70d1b0697598 calldata=relay(uint256) args=[0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[bridge/BridgeHandler.sol:BridgeHandler]0xa0Cb889707d426A7A386870A03bc70d1b0697598 calldata=relay(uint256) args=[0]
+
+[FAIL: a nonce executed twice] invariant_nonceExecutesOnce
+	[Sequence] (original: 5, shrunk: 3)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[bridge/BridgeHandler.sol:BridgeHandler]0xa0Cb889707d426A7A386870A03bc70d1b0697598 calldata=lock(uint256,uint256) args=[0, 0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[bridge/BridgeHandler.sol:BridgeHandler]0xa0Cb889707d426A7A386870A03bc70d1b0697598 calldata=relay(uint256) args=[0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[bridge/BridgeHandler.sol:BridgeHandler]0xa0Cb889707d426A7A386870A03bc70d1b0697598 calldata=relay(uint256) args=[0]
+
+VulnerableBridgeInvariantTest invariants: 2/3 invariants broken
+[PASS] invariant_accounting
+[FAIL: minted more than locked] invariant_mintedNeverExceedsLocked
+[FAIL: a nonce executed twice] invariant_nonceExecutesOnce
+2 invariant failure(s) persisted to cache/invariant/failures/VulnerableBridgeInvariantTest — rerun to shrink
+ VulnerableBridgeInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭---------------+----------+-------+---------+----------╮
+| Contract      | Selector | Calls | Reverts | Discards |
++=======================================================+
+| BridgeHandler | lock     | 2085  | 0       | 0        |
+|---------------+----------+-------+---------+----------|
+| BridgeHandler | relay    | 2011  | 0       | 0        |
+╰---------------+----------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.10s (1.09s CPU time)
+{"timestamp":1797546298,"event":"failure","invariant":"invariant_noZeroShareDeposit","target":"proof-vulnerable/VulnerableProof.sol:VulnerableVaultInvariantTest","reason":"deposit minted zero shares"}
+
+Ran 1 test for proof-vulnerable/VulnerableProof.sol:VulnerableLendingInvariantTest
+[FAIL: an action created debt past the limit] invariant_noActionCreatesBadDebt
+	[Sequence] (original: 14, shrunk: 3)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[lending/LendingHandler.sol:LendingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=depositCollateral(uint256,uint256) args=[0, 4]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[lending/LendingHandler.sol:LendingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=borrow(uint256,uint256) args=[0, 2]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[lending/LendingHandler.sol:LendingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=borrow(uint256,uint256) args=[0, 929]
+
+VulnerableLendingInvariantTest invariants: 1/5 invariants broken
+[PASS] invariant_collateralAccounting
+[PASS] invariant_debtAccounting
+[PASS] invariant_interestMonotonic
+[FAIL: an action created debt past the limit] invariant_noActionCreatesBadDebt
+[PASS] invariant_solvency
+ VulnerableLendingInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭----------------+--------------------+-------+---------+----------╮
+| Contract       | Selector           | Calls | Reverts | Discards |
++==================================================================+
+| LendingHandler | borrow             | 832   | 0       | 0        |
+|----------------+--------------------+-------+---------+----------|
+| LendingHandler | depositCollateral  | 857   | 0       | 0        |
+|----------------+--------------------+-------+---------+----------|
+| LendingHandler | repay              | 814   | 0       | 0        |
+|----------------+--------------------+-------+---------+----------|
+| LendingHandler | warp               | 757   | 0       | 0        |
+|----------------+--------------------+-------+---------+----------|
+| LendingHandler | withdrawCollateral | 836   | 0       | 0        |
+╰----------------+--------------------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.78s (1.78s CPU time)
+
+Ran 1 test for proof-vulnerable/VulnerableProof.sol:VulnerableAMMInvariantTest
+[FAIL: k decreased on a swap] invariant_kNeverDecreasesOnSwap
+	[Sequence] (original: 1, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[amm/AMMHandler.sol:AMMHandler]0x03A6a84cD762D9707A21605b548aaaB891562aAb calldata=swapXForY(uint256,uint256) args=[0, 0]
+
+[FAIL: round trip profited] invariant_noFreeTokens
+	[Sequence] (original: 4, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[amm/AMMHandler.sol:AMMHandler]0x03A6a84cD762D9707A21605b548aaaB891562aAb calldata=roundTrip(uint256,uint256) args=[0, 61]
+
+VulnerableAMMInvariantTest invariants: 2/5 invariants broken
+[FAIL: k decreased on a swap] invariant_kNeverDecreasesOnSwap
+[PASS] invariant_lpSupplyAccounting
+[FAIL: round trip profited] invariant_noFreeTokens
+[PASS] invariant_poolNeverDrained
+[PASS] invariant_reservesMatchBalances
+2 invariant failure(s) persisted to cache/invariant/failures/VulnerableAMMInvariantTest — rerun to shrink
+ VulnerableAMMInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭------------+-----------------+-------+---------+----------╮
+| Contract   | Selector        | Calls | Reverts | Discards |
++===========================================================+
+| AMMHandler | addLiquidity    | 830   | 0       | 0        |
+|------------+-----------------+-------+---------+----------|
+| AMMHandler | removeLiquidity | 817   | 0       | 0        |
+|------------+-----------------+-------+---------+----------|
+| AMMHandler | roundTrip       | 842   | 0       | 0        |
+|------------+-----------------+-------+---------+----------|
+| AMMHandler | swapXForY       | 805   | 0       | 0        |
+|------------+-----------------+-------+---------+----------|
+| AMMHandler | swapYForX       | 802   | 0       | 0        |
+╰------------+-----------------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.99s (1.98s CPU time)
+
+Ran 1 test for proof-vulnerable/VulnerableProof.sol:VulnerableVaultInvariantTest
+[FAIL: deposit minted zero shares] invariant_noZeroShareDeposit
+	[Sequence] (original: 7, shrunk: 3)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[vault/VaultHandler.sol:VaultHandler]0xF62849F9A0B5Bf2913b396098F7c7019b51A820a calldata=deposit(uint256,uint256) args=[0, 0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[vault/VaultHandler.sol:VaultHandler]0xF62849F9A0B5Bf2913b396098F7c7019b51A820a calldata=donate(uint256) args=[0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[vault/VaultHandler.sol:VaultHandler]0xF62849F9A0B5Bf2913b396098F7c7019b51A820a calldata=deposit(uint256,uint256) args=[0, 0]
+
+VulnerableVaultInvariantTest invariants: 1/4 invariants broken
+[FAIL: deposit minted zero shares] invariant_noZeroShareDeposit
+[PASS] invariant_sharePriceMonotonic
+[PASS] invariant_solvency
+[PASS] invariant_supplyAccounting
+ VulnerableVaultInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭--------------+----------+-------+---------+----------╮
+| Contract     | Selector | Calls | Reverts | Discards |
++======================================================+
+| VaultHandler | deposit  | 1360  | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| VaultHandler | donate   | 1368  | 0       | 0        |
+|--------------+----------+-------+---------+----------|
+| VaultHandler | redeem   | 1368  | 0       | 0        |
+╰--------------+----------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 1.22s (1.22s CPU time)
+
+Ran 1 test for proof-vulnerable/VulnerableProof.sol:VulnerableStakingInvariantTest
+[FAIL: second claim in one block paid out] invariant_noDoubleClaim
+	[Sequence] (original: 22, shrunk: 3)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=stake(uint256,uint256) args=[2, 0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=warp(uint256) args=[0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=claimTwice(uint256) args=[2]
+
+[FAIL: unstake reverted with stake present] invariant_unstakeAlwaysPossible
+	[Sequence] (original: 59, shrunk: 6)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=stake(uint256,uint256) args=[0, 0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=warp(uint256) args=[10167 [1.016e4]]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=claimTwice(uint256) args=[0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=warp(uint256) args=[16386 [1.638e4]]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=claimTwice(uint256) args=[0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=unstake(uint256,uint256) args=[0, 0]
+
+VulnerableStakingInvariantTest invariants: 2/4 invariants broken
+[FAIL: second claim in one block paid out] invariant_noDoubleClaim
+[PASS] invariant_rewardsConserved
+[PASS] invariant_stakeAccounting
+[FAIL: unstake reverted with stake present] invariant_unstakeAlwaysPossible
+2 invariant failure(s) persisted to cache/invariant/failures/VulnerableStakingInvariantTest — rerun to shrink
+ VulnerableStakingInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+╭----------------+------------+-------+---------+----------╮
+| Contract       | Selector   | Calls | Reverts | Discards |
++==========================================================+
+| StakingHandler | claimTwice | 1012  | 0       | 0        |
+|----------------+------------+-------+---------+----------|
+| StakingHandler | stake      | 1081  | 0       | 0        |
+|----------------+------------+-------+---------+----------|
+| StakingHandler | unstake    | 1018  | 0       | 0        |
+|----------------+------------+-------+---------+----------|
+| StakingHandler | warp       | 985   | 0       | 0        |
+╰----------------+------------+-------+---------+----------╯
+
+Suite result: FAILED. 0 passed; 1 failed; 0 skipped; finished in 2.41s (2.41s CPU time)
+
+Ran 5 test suites in 2.42s (8.50s CPU time): 0 tests passed, 5 failed, 0 skipped (5 total tests)
+
+Failing tests:
+Encountered 1 failing test in proof-vulnerable/VulnerableProof.sol:VulnerableAMMInvariantTest
+[FAIL: k decreased on a swap] invariant_kNeverDecreasesOnSwap
+	[Sequence] (original: 1, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[amm/AMMHandler.sol:AMMHandler]0x03A6a84cD762D9707A21605b548aaaB891562aAb calldata=swapXForY(uint256,uint256) args=[0, 0]
+
+[FAIL: round trip profited] invariant_noFreeTokens
+	[Sequence] (original: 4, shrunk: 1)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[amm/AMMHandler.sol:AMMHandler]0x03A6a84cD762D9707A21605b548aaaB891562aAb calldata=roundTrip(uint256,uint256) args=[0, 61]
+
+VulnerableAMMInvariantTest invariants: 2/5 invariants broken
+[FAIL: k decreased on a swap] invariant_kNeverDecreasesOnSwap
+[PASS] invariant_lpSupplyAccounting
+[FAIL: round trip profited] invariant_noFreeTokens
+[PASS] invariant_poolNeverDrained
+[PASS] invariant_reservesMatchBalances
+2 invariant failure(s) persisted to cache/invariant/failures/VulnerableAMMInvariantTest — rerun to shrink
+ VulnerableAMMInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+Encountered 1 failing test in proof-vulnerable/VulnerableProof.sol:VulnerableBridgeInvariantTest
+[FAIL: minted more than locked] invariant_mintedNeverExceedsLocked
+	[Sequence] (original: 5, shrunk: 3)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[bridge/BridgeHandler.sol:BridgeHandler]0xa0Cb889707d426A7A386870A03bc70d1b0697598 calldata=lock(uint256,uint256) args=[0, 0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[bridge/BridgeHandler.sol:BridgeHandler]0xa0Cb889707d426A7A386870A03bc70d1b0697598 calldata=relay(uint256) args=[0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[bridge/BridgeHandler.sol:BridgeHandler]0xa0Cb889707d426A7A386870A03bc70d1b0697598 calldata=relay(uint256) args=[0]
+
+[FAIL: a nonce executed twice] invariant_nonceExecutesOnce
+	[Sequence] (original: 5, shrunk: 3)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[bridge/BridgeHandler.sol:BridgeHandler]0xa0Cb889707d426A7A386870A03bc70d1b0697598 calldata=lock(uint256,uint256) args=[0, 0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[bridge/BridgeHandler.sol:BridgeHandler]0xa0Cb889707d426A7A386870A03bc70d1b0697598 calldata=relay(uint256) args=[0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[bridge/BridgeHandler.sol:BridgeHandler]0xa0Cb889707d426A7A386870A03bc70d1b0697598 calldata=relay(uint256) args=[0]
+
+VulnerableBridgeInvariantTest invariants: 2/3 invariants broken
+[PASS] invariant_accounting
+[FAIL: minted more than locked] invariant_mintedNeverExceedsLocked
+[FAIL: a nonce executed twice] invariant_nonceExecutesOnce
+2 invariant failure(s) persisted to cache/invariant/failures/VulnerableBridgeInvariantTest — rerun to shrink
+ VulnerableBridgeInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+Encountered 1 failing test in proof-vulnerable/VulnerableProof.sol:VulnerableLendingInvariantTest
+[FAIL: an action created debt past the limit] invariant_noActionCreatesBadDebt
+	[Sequence] (original: 14, shrunk: 3)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[lending/LendingHandler.sol:LendingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=depositCollateral(uint256,uint256) args=[0, 4]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[lending/LendingHandler.sol:LendingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=borrow(uint256,uint256) args=[0, 2]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[lending/LendingHandler.sol:LendingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=borrow(uint256,uint256) args=[0, 929]
+
+VulnerableLendingInvariantTest invariants: 1/5 invariants broken
+[PASS] invariant_collateralAccounting
+[PASS] invariant_debtAccounting
+[PASS] invariant_interestMonotonic
+[FAIL: an action created debt past the limit] invariant_noActionCreatesBadDebt
+[PASS] invariant_solvency
+ VulnerableLendingInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+Encountered 1 failing test in proof-vulnerable/VulnerableProof.sol:VulnerableStakingInvariantTest
+[FAIL: second claim in one block paid out] invariant_noDoubleClaim
+	[Sequence] (original: 22, shrunk: 3)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=stake(uint256,uint256) args=[2, 0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=warp(uint256) args=[0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=claimTwice(uint256) args=[2]
+
+[FAIL: unstake reverted with stake present] invariant_unstakeAlwaysPossible
+	[Sequence] (original: 59, shrunk: 6)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=stake(uint256,uint256) args=[0, 0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=warp(uint256) args=[10167 [1.016e4]]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=claimTwice(uint256) args=[0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=warp(uint256) args=[16386 [1.638e4]]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=claimTwice(uint256) args=[0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[staking/StakingHandler.sol:StakingHandler]0xc7183455a4C133Ae270771860664b6B7ec320bB1 calldata=unstake(uint256,uint256) args=[0, 0]
+
+VulnerableStakingInvariantTest invariants: 2/4 invariants broken
+[FAIL: second claim in one block paid out] invariant_noDoubleClaim
+[PASS] invariant_rewardsConserved
+[PASS] invariant_stakeAccounting
+[FAIL: unstake reverted with stake present] invariant_unstakeAlwaysPossible
+2 invariant failure(s) persisted to cache/invariant/failures/VulnerableStakingInvariantTest — rerun to shrink
+ VulnerableStakingInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+Encountered 1 failing test in proof-vulnerable/VulnerableProof.sol:VulnerableVaultInvariantTest
+[FAIL: deposit minted zero shares] invariant_noZeroShareDeposit
+	[Sequence] (original: 7, shrunk: 3)
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[vault/VaultHandler.sol:VaultHandler]0xF62849F9A0B5Bf2913b396098F7c7019b51A820a calldata=deposit(uint256,uint256) args=[0, 0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[vault/VaultHandler.sol:VaultHandler]0xF62849F9A0B5Bf2913b396098F7c7019b51A820a calldata=donate(uint256) args=[0]
+		sender=0x1804c8AB1F12E6bbf3894d4083f33e07309d1f38 addr=[vault/VaultHandler.sol:VaultHandler]0xF62849F9A0B5Bf2913b396098F7c7019b51A820a calldata=deposit(uint256,uint256) args=[0, 0]
+
+VulnerableVaultInvariantTest invariants: 1/4 invariants broken
+[FAIL: deposit minted zero shares] invariant_noZeroShareDeposit
+[PASS] invariant_sharePriceMonotonic
+[PASS] invariant_solvency
+[PASS] invariant_supplyAccounting
+ VulnerableVaultInvariantTest invariants (runs: 128, calls: 4096, reverts: 0)
+
+Encountered a total of 5 failing tests, 0 tests succeeded
+
+Tip: Run `forge test --rerun` to retry only the 5 failed tests
+
+Fuzz seed: 0x1234 (use `--fuzz-seed` to reproduce)
+exit code: 1 (non-zero expected)
