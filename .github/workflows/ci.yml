@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: tests (python ${{ matrix.python }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      # Standard library only: there is deliberately no install step.
+      # Includes the MCP stdio handshake tests and the action runner tests.
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Example expectations (13 vs 0, exit codes)
+        run: python scripts/check_examples.py
+
+  browser-parity:
+    name: browser scanner matches python
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: site/assets/scanner.js vs invariant_scan.py on the examples
+        run: node tests/test_browser_scanner.js
+
+  action-smoke:
+    name: the action itself, on this repo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Safe.sol passes
+        id: safe
+        uses: ./
+        with:
+          paths: examples/Safe.sol
+          fail-on: medium
+      - name: Safe.sol really was 0 findings
+        env:
+          COUNT: ${{ steps.safe.outputs.findings-count }}
+        run: test "$COUNT" = "0"
+
+      - name: Vulnerable.sol fails, and still writes SARIF
+        id: vulnerable
+        uses: ./
+        continue-on-error: true
+        with:
+          paths: examples/Vulnerable.sol
+          fail-on: high
+          json-file: invariant-scan.json
+          sarif-file: invariant-scan.sarif
+      - name: It failed for the right reason, with 13 results in the SARIF
+        env:
+          OUTCOME: ${{ steps.vulnerable.outcome }}
+          COUNT: ${{ steps.vulnerable.outputs.findings-count }}
+        run: |
+          test "$OUTCOME" = "failure"
+          test "$COUNT" = "13"
+          python - <<'PY'
+          import json
+          sarif = json.load(open("invariant-scan.sarif"))
+          assert sarif["version"] == "2.1.0"
+          run = sarif["runs"][0]
+          assert len(run["tool"]["driver"]["rules"]) == 11
+          assert len(run["results"]) == 13, len(run["results"])
+          assert len(json.load(open("invariant-scan.json"))["findings"]) == 13
+          print("sarif ok: 11 rules, 13 results")
+          PY
