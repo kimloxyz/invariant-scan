@@ -1,0 +1,75 @@
+name: invariant-scan
+description: >-
+  Flag Solidity risk shapes and the invariant each one threatens.
+  Pattern scanner, not an audit and not a Slither/Aderyn replacement:
+  a clean run means none of these 11 shapes, nothing more.
+author: kimloxyz
+
+inputs:
+  paths:
+    description: >-
+      .sol files or directories to scan, separated by spaces or newlines.
+      Quote a path that contains spaces.
+    required: false
+    default: "."
+  fail-on:
+    description: >-
+      Fail the job if any finding is at least this severe:
+      info, low, medium, high, or critical.
+    required: false
+    default: high
+  json-file:
+    description: Also write the machine-readable report here. Empty means do not.
+    required: false
+    default: ""
+  sarif-file:
+    description: >-
+      Also write SARIF 2.1.0 here (converted from the scanner's JSON),
+      e.g. for github/codeql-action/upload-sarif. Empty means do not.
+    required: false
+    default: ""
+  annotations:
+    description: Emit GitHub ::error/::warning annotations per finding.
+    required: false
+    default: "true"
+  python-version:
+    description: Python to run the scanner with. Standard library only, no installs.
+    required: false
+    default: "3.12"
+
+outputs:
+  findings-count:
+    description: Total findings at every severity.
+    value: ${{ steps.scan.outputs.findings-count }}
+  files-scanned:
+    description: Number of .sol files scanned.
+    value: ${{ steps.scan.outputs.files-scanned }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ inputs.python-version }}
+
+    # Inputs go through the environment, never into the shell string, so a
+    # path cannot turn into a command. The runner exits with the scanner's
+    # code: 0 clean at the threshold, 1 findings, 2 bad path. Reports and
+    # outputs are written before that exit, so an upload step with
+    # `if: always()` still gets the SARIF from a failing scan.
+    - name: invariant-scan
+      id: scan
+      shell: bash
+      env:
+        INVARIANT_SCAN_PATHS: ${{ inputs.paths }}
+        INVARIANT_SCAN_FAIL_ON: ${{ inputs.fail-on }}
+        INVARIANT_SCAN_JSON_FILE: ${{ inputs.json-file }}
+        INVARIANT_SCAN_SARIF_FILE: ${{ inputs.sarif-file }}
+        INVARIANT_SCAN_ANNOTATIONS: ${{ inputs.annotations }}
+        INVARIANT_SCAN_ACTION_PATH: ${{ github.action_path }}
+      run: python "$INVARIANT_SCAN_ACTION_PATH/scripts/run_action.py"
+
+branding:
+  icon: shield
+  color: gray-dark

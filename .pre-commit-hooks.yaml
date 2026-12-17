@@ -1,0 +1,15 @@
+# Hook manifest: what other repos get when they point pre-commit at this one.
+# language: script, because there is no package to install -- the scanner is
+# one standard-library Python file. Needs python3 on PATH (or $PYTHON set),
+# and scripts/pre-commit-invariant-scan must stay executable in git.
+- id: invariant-scan
+  name: invariant-scan
+  description: >-
+    Flag Solidity risk shapes and the invariant each one threatens.
+    Pattern scanner, not an audit. Fails on high or worse by default;
+    override with args: [--fail-on, medium].
+  entry: scripts/pre-commit-invariant-scan
+  language: script
+  files: \.sol$
+  # The scanner takes every file at once and reports them together.
+  require_serial: true

@@ -8,9 +8,11 @@ hold plus a Foundry-style test sketch to prove it. Stdlib only.
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import json
 import re
 import sys
+import tomllib
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
@@ -88,6 +90,104 @@ RULES = {
               "only the designated role can change supply, code, or critical config",
               "function test_strangerCannotAdmin() public { vm.prank(stranger); vm.expectRevert(); vault.mint(stranger, 1e18); }"),
 }
+
+
+# --------------------------------------------------------------------------
+# Config and ignores
+#
+# invariant-scan.toml (auto-discovered in the current directory, or given
+# with --config; --no-config disables discovery):
+#
+#   [scan]
+#   ignore_rules = ["IS005"]          # rule ids to drop entirely
+#   ignore_paths = ["test/*", "*/mocks/*"]   # fnmatch globs, files skipped
+#   min_severity = "medium"           # drop findings below this
+#   fail_on = "high"                  # default for --fail-on
+#
+# Inline, in the Solidity source (rule ids optional; none listed = all):
+#   x.call("");  // invariant-scan: ignore IS001
+#   // invariant-scan: ignore-next-line IS001 IS002
+#   // invariant-scan: ignore-file IS005
+#
+# Defaults change nothing: with no config and no inline comments the output
+# is byte-identical to the unconfigured scanner (the browser parity test
+# depends on that).
+
+CONFIG_NAME = "invariant-scan.toml"
+
+
+@dataclass
+class ScanConfig:
+    ignore_rules: frozenset = frozenset()
+    ignore_paths: tuple = ()
+    min_severity: str = "info"
+    fail_on: str | None = None
+    source: Path | None = None
+
+    def path_ignored(self, path: Path) -> bool:
+        p = path.as_posix()
+        return any(fnmatch.fnmatch(p, pat) or fnmatch.fnmatch(path.name, pat)
+                   for pat in self.ignore_paths)
+
+    def keep(self, f: "Finding") -> bool:
+        return (f.rule not in self.ignore_rules
+                and SEVERITIES.index(f.severity) >= SEVERITIES.index(self.min_severity))
+
+
+def load_config(path: Path) -> ScanConfig:
+    """Parse an invariant-scan.toml. Raises ValueError with a usable message."""
+    try:
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError) as e:
+        raise ValueError(f"cannot read config {path}: {e}") from e
+    scan = data.get("scan", {})
+    if not isinstance(scan, dict):
+        raise ValueError(f"{path}: [scan] must be a table")
+    unknown = set(scan) - {"ignore_rules", "ignore_paths", "min_severity", "fail_on"}
+    if unknown:
+        raise ValueError(f"{path}: unknown [scan] key(s): {', '.join(sorted(unknown))}")
+    rules = scan.get("ignore_rules", [])
+    paths = scan.get("ignore_paths", [])
+    if not isinstance(rules, list) or not isinstance(paths, list) or \
+            not all(isinstance(x, str) for x in rules + paths):
+        raise ValueError(f"{path}: ignore_rules/ignore_paths must be lists of strings")
+    bad = [r for r in rules if r not in RULES]
+    if bad:
+        raise ValueError(f"{path}: unknown rule id(s) {bad}; known: {', '.join(RULES)}")
+    cfg = ScanConfig(frozenset(rules), tuple(paths), source=path)
+    for key in ("min_severity", "fail_on"):
+        if key in scan:
+            if scan[key] not in SEVERITIES:
+                raise ValueError(f"{path}: {key} must be one of {', '.join(SEVERITIES)}")
+            setattr(cfg, key, scan[key])
+    return cfg
+
+
+_INLINE = re.compile(
+    r"invariant-scan:\s*(ignore-next-line|ignore-file|ignore)\b([^\n]*)")
+
+
+def inline_ignores(src: str):
+    """Return (file_rules, {line: rules}); a rules value of None means all."""
+    file_rules, per_line = set(), {}
+
+    def merge(old, new):
+        return None if old is None or new is None else old | new
+
+    file_all = False
+    for i, line in enumerate(src.splitlines(), 1):
+        m = _INLINE.search(line)
+        if not m:
+            continue
+        listed = set(re.findall(r"\bIS\d{3}\b", m.group(2))) or None
+        if m.group(1) == "ignore-file":
+            file_all = file_all or listed is None
+            if listed:
+                file_rules |= listed
+        else:
+            at = i + 1 if m.group(1) == "ignore-next-line" else i
+            per_line[at] = merge(per_line.get(at, set()), listed)
+    return (None if file_all else file_rules), per_line
 
 
 def strip_comments_and_strings(src: str) -> str:
@@ -168,8 +268,17 @@ class Scanner:
         self.code = strip_comments_and_strings(src)
         self.lines = src.splitlines()
         self.findings: list[Finding] = []
+        self._file_ignores, self._line_ignores = inline_ignores(src)
+
+    def _ignored(self, rule: str, line: int) -> bool:
+        if self._file_ignores is None or rule in self._file_ignores:
+            return True
+        listed = self._line_ignores.get(line, set())
+        return listed is None or rule in listed
 
     def add(self, rule: str, line: int):
+        if self._ignored(rule, line):
+            return
         sev, title, why, inv, test = RULES[rule]
         snippet = self.lines[line - 1].strip() if 0 < line <= len(self.lines) else ""
         self.findings.append(Finding(rule, sev, title, str(self.path), line,
@@ -245,15 +354,18 @@ class Scanner:
             self.add("IS009", self.code.count("\n", 0, m.start()) + 1)
 
 
-def scan_paths(paths: list[Path]) -> tuple[list[Finding], int, int]:
+def scan_paths(paths: list[Path], config: ScanConfig | None = None
+               ) -> tuple[list[Finding], int, int]:
+    config = config or ScanConfig()
     files: list[Path] = []
     for p in paths:
         files += sorted(p.rglob("*.sol")) if p.is_dir() else [p]
+    files = [f for f in files if not config.path_ignored(f)]
     findings, loc = [], 0
     for f in files:
         src = f.read_text(encoding="utf-8", errors="replace")
         loc += len(src.splitlines())
-        findings += Scanner(f, src).scan()
+        findings += [x for x in Scanner(f, src).scan() if config.keep(x)]
     return findings, len(files), loc
 
 
@@ -294,9 +406,21 @@ def main(argv=None) -> int:
     ap.add_argument("paths", nargs="*", type=Path, help=".sol files or directories")
     ap.add_argument("--json", action="store_true", help="machine-readable output")
     ap.add_argument("--md", type=Path, help="also write a markdown report here")
-    ap.add_argument("--fail-on", choices=SEVERITIES, default="high",
-                    help="exit 1 if any finding is at least this severe (default high)")
+    ap.add_argument("--fail-on", choices=SEVERITIES, default=None,
+                    help="exit 1 if any finding is at least this severe "
+                         "(default: config fail_on, else high)")
     ap.add_argument("--rules", action="store_true", help="list rules and exit")
+    ap.add_argument("--config", type=Path,
+                    help=f"config file (default: ./{CONFIG_NAME} if present)")
+    ap.add_argument("--no-config", action="store_true",
+                    help="do not auto-discover a config file")
+    ap.add_argument("--emit-tests", type=Path, metavar="DIR",
+                    help="generate runnable Foundry invariant tests into DIR "
+                         "and exit 0 (findings are expected input, not a "
+                         "failure); see invariant_generator.py")
+    ap.add_argument("--force", action="store_true",
+                    help="with --emit-tests, overwrite files not generated "
+                         "by invariant-scan")
     a = ap.parse_args(argv)
     if a.rules:
         for rid, (sev, title, *_ ) in RULES.items():
@@ -308,13 +432,32 @@ def main(argv=None) -> int:
     if missing:
         print(f"invariant-scan: no such path: {missing[0]}", file=sys.stderr)
         return 2
-    findings, nfiles, loc = scan_paths(a.paths)
+    config = ScanConfig()
+    config_path = a.config or (None if a.no_config else
+                               Path(CONFIG_NAME) if Path(CONFIG_NAME).is_file() else None)
+    if config_path:
+        try:
+            config = load_config(config_path)
+        except ValueError as e:
+            print(f"invariant-scan: {e}", file=sys.stderr)
+            return 2
+    if a.emit_tests:
+        from invariant_generator import emit_tests
+        try:
+            reports = emit_tests(a.paths, a.emit_tests, config, force=a.force)
+        except ValueError as e:
+            print(f"invariant-scan: {e}", file=sys.stderr)
+            return 2
+        for r in reports:
+            print(r)
+        return 0
+    findings, nfiles, loc = scan_paths(a.paths, config)
     if a.md:
         a.md.write_text(render_md(findings, nfiles, loc))
     print(json.dumps({"files": nfiles, "lines": loc,
                       "findings": [asdict(f) for f in findings]}, indent=2)
           if a.json else render_text(findings, nfiles, loc))
-    threshold = SEVERITIES.index(a.fail_on)
+    threshold = SEVERITIES.index(a.fail_on or config.fail_on or "high")
     return 1 if any(SEVERITIES.index(f.severity) >= threshold for f in findings) else 0
 
 

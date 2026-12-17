@@ -1,0 +1,17 @@
+# Example: copy this into YOUR repo as .pre-commit-config.yaml.
+# It is an example, not this repo's own config -- this repo contains
+# examples/Vulnerable.sol on purpose, which would fail every commit.
+#
+# Pin rev to a tag or a full commit SHA you have actually looked at.
+# v0.1.0 is the current version; if that tag does not exist yet when you
+# read this, use the SHA you reviewed instead of trusting a branch name.
+repos:
+  - repo: https://github.com/kimloxyz/invariant-scan
+    rev: v0.1.0
+    hooks:
+      - id: invariant-scan
+        # Default threshold is high. Tighten or loosen here:
+        # args: [--fail-on, medium]
+        #
+        # Keep test fixtures and vendored code out of it:
+        # exclude: ^(lib|test/fixtures)/

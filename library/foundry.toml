@@ -1,0 +1,30 @@
+[profile.default]
+src = "."
+test = "tests"
+out = "out"
+cache_path = "cache"
+solc_version = "0.8.24"
+optimizer = true
+optimizer_runs = 200
+skip = ["proof-vulnerable/*"]
+
+[invariant]
+runs = 128
+depth = 32
+fail_on_revert = false
+
+# Same invariant suites pointed at the deliberately vulnerable contracts.
+# This profile is SUPPOSED to go red: `forge test --profile vulnerable`
+# failing is the proof the invariants catch the planted bug.
+[profile.vulnerable]
+src = "."
+test = "proof-vulnerable"
+out = "out-vulnerable"
+cache_path = "cache-vulnerable"
+solc_version = "0.8.24"
+skip = ["tests/*"]
+
+[profile.vulnerable.invariant]
+runs = 128
+depth = 32
+fail_on_revert = false

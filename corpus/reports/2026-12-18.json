@@ -1,0 +1,3158 @@
+{
+  "date": "2026-12-18",
+  "scanner": "invariant_scan.py",
+  "rules_total": 11,
+  "silent_rules": [
+    "IS001",
+    "IS004",
+    "IS006"
+  ],
+  "totals": {
+    "files": 444,
+    "lines": 110351,
+    "findings": 433
+  },
+  "repos": [
+    {
+      "name": "openzeppelin",
+      "title": "OpenZeppelin Contracts",
+      "url": "https://github.com/OpenZeppelin/openzeppelin-contracts.git",
+      "commit": "391c6c2cca6e3bfdd68b0cbb55ddb855acfe97ee",
+      "license": "MIT",
+      "scan_paths": [
+        "contracts"
+      ],
+      "exclude": [
+        "contracts/mocks/"
+      ],
+      "files": 264,
+      "lines": 44276,
+      "by_rule": {
+        "IS002": 1,
+        "IS005": 102,
+        "IS007": 12,
+        "IS008": 55,
+        "IS009": 1,
+        "IS010": 1,
+        "IS011": 23
+      },
+      "by_severity": {
+        "critical": 24,
+        "medium": 169,
+        "high": 2
+      },
+      "findings": [
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/access/extensions/AccessControlDefaultAdminRules.sol",
+          "line": 79
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/access/extensions/AccessControlDefaultAdminRules.sol",
+          "line": 87
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/access/manager/AccessManaged.sol",
+          "line": 72
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/access/manager/AccessManaged.sol",
+          "line": 72
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 242
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 247
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 258
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 263
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 268
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 371
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 371
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 376
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 395
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 395
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 413
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 413
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/access/manager/AccessManager.sol",
+          "line": 465
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/account/utils/ERC4337Utils.sol",
+          "line": 282
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/account/utils/ERC4337Utils.sol",
+          "line": 313
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/account/utils/ERC4337Utils.sol",
+          "line": 329
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/account/utils/draft-ERC7579Utils.sol",
+          "line": 179
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/crosschain/CrosschainLinked.sol",
+          "line": 47
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/Governor.sol",
+          "line": 407
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/Governor.sol",
+          "line": 440
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/governance/Governor.sol",
+          "line": 753
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/TimelockController.sol",
+          "line": 125
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/TimelockController.sol",
+          "line": 131
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/TimelockController.sol",
+          "line": 303
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/TimelockController.sol",
+          "line": 397
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/governance/extensions/GovernorProposalGuardian.sol",
+          "line": 30
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/governance/extensions/GovernorTimelockAccess.sol",
+          "line": 130
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/extensions/GovernorTimelockAccess.sol",
+          "line": 135
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/extensions/GovernorTimelockAccess.sol",
+          "line": 191
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/extensions/GovernorTimelockAccess.sol",
+          "line": 231
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/extensions/GovernorTimelockAccess.sol",
+          "line": 260
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/extensions/GovernorTimelockAccess.sol",
+          "line": 290
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/governance/extensions/GovernorTimelockAccess.sol",
+          "line": 322
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/extensions/GovernorTimelockCompound.sol",
+          "line": 79
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/extensions/GovernorTimelockCompound.sol",
+          "line": 108
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/governance/extensions/GovernorTimelockCompound.sol",
+          "line": 128
+        },
+        {
+          "rule": "IS009",
+          "severity": "high",
+          "title": "erc-4626 share math without virtual offset",
+          "file": "contracts/interfaces/IERC4626.sol",
+          "line": 54
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/metatx/ERC2771Context.sol",
+          "line": 62
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/metatx/ERC2771Context.sol",
+          "line": 79
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/metatx/ERC2771Forwarder.sol",
+          "line": 174
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/proxy/utils/UUPSUpgradeable.sol",
+          "line": 88
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC1155/ERC1155.sol",
+          "line": 81
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/token/ERC1155/ERC1155.sol",
+          "line": 89
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/token/ERC1155/ERC1155.sol",
+          "line": 89
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC1155/ERC1155.sol",
+          "line": 142
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC1155/ERC1155.sol",
+          "line": 149
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/token/ERC1155/extensions/ERC1155Burnable.sol",
+          "line": 13
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC1155/extensions/ERC1155Supply.sol",
+          "line": 60
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC1155/extensions/ERC1155Supply.sol",
+          "line": 72
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC1155/extensions/ERC1155Supply.sol",
+          "line": 75
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC1155/extensions/ERC1155Supply.sol",
+          "line": 82
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC20/ERC20.sol",
+          "line": 201
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC20/ERC20.sol",
+          "line": 208
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC20/ERC20.sol",
+          "line": 213
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC20/ERC20.sol",
+          "line": 316
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/token/ERC20/extensions/ERC20Burnable.sol",
+          "line": 19
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/token/ERC20/extensions/ERC4626.sol",
+          "line": 203
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/token/ERC20/extensions/ERC7535.sol",
+          "line": 106
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/token/ERC20/extensions/ERC7540.sol",
+          "line": 164
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/token/ERC20/extensions/ERC7540.sol",
+          "line": 164
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/token/ERC20/extensions/ERC7540.sol",
+          "line": 502
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/token/ERC20/extensions/ERC7540.sol",
+          "line": 520
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC20/extensions/ERC7540DelayDeposit.sol",
+          "line": 153
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC20/extensions/ERC7540DelayDeposit.sol",
+          "line": 170
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC20/extensions/ERC7540DelayRedeem.sol",
+          "line": 145
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC20/extensions/ERC7540DelayRedeem.sol",
+          "line": 162
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC20/extensions/ERC7540EpochDeposit.sol",
+          "line": 160
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC20/extensions/ERC7540EpochDeposit.sol",
+          "line": 172
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC20/extensions/ERC7540EpochRedeem.sol",
+          "line": 159
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC20/extensions/ERC7540EpochRedeem.sol",
+          "line": 171
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC20/extensions/draft-ERC20TemporaryApproval.sol",
+          "line": 99
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC20/utils/SafeERC20.sol",
+          "line": 88
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/token/ERC3643/ERC3643.sol",
+          "line": 205
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/token/ERC3643/ERC3643.sol",
+          "line": 221
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC3643/ERC3643.sol",
+          "line": 290
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC3643/ERC3643.sol",
+          "line": 302
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC3643/ERC3643.sol",
+          "line": 310
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC3643/ERC3643.sol",
+          "line": 318
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC3643/ERC3643.sol",
+          "line": 326
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC3643/ERC3643.sol",
+          "line": 334
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/token/ERC3643/ERC3643.sol",
+          "line": 345
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC3643/ERC3643.sol",
+          "line": 388
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC3643/ERC3643.sol",
+          "line": 527
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC3643/ERC3643.sol",
+          "line": 557
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/token/ERC6909/ERC6909.sol",
+          "line": 55
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/token/ERC6909/ERC6909.sol",
+          "line": 55
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC6909/ERC6909.sol",
+          "line": 145
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC6909/ERC6909.sol",
+          "line": 219
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC6909/extensions/ERC6909TokenSupply.sol",
+          "line": 35
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/token/ERC721/ERC721.sol",
+          "line": 105
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/token/ERC721/ERC721.sol",
+          "line": 105
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC721/ERC721.sol",
+          "line": 213
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC721/ERC721.sol",
+          "line": 242
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/token/ERC721/ERC721.sol",
+          "line": 248
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/token/ERC721/extensions/ERC721Burnable.sol",
+          "line": 21
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Arrays.sol",
+          "line": 120
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Arrays.sol",
+          "line": 165
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Arrays.sol",
+          "line": 292
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Arrays.sol",
+          "line": 328
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Arrays.sol",
+          "line": 355
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Arrays.sol",
+          "line": 386
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Blockhash.sol",
+          "line": 32
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Bytes.sol",
+          "line": 59
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/Bytes.sol",
+          "line": 185
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/Bytes.sol",
+          "line": 192
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Bytes.sol",
+          "line": 197
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/Bytes.sol",
+          "line": 308
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/Multicall.sol",
+          "line": 31
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Nonces.sol",
+          "line": 32
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/NoncesKeyed.sol",
+          "line": 34
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/RateLimiter.sol",
+          "line": 217
+        },
+        {
+          "rule": "IS002",
+          "severity": "critical",
+          "title": "external call before state write (reentrancy shape)",
+          "file": "contracts/utils/SimulateCall.sol",
+          "line": 40
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/SlotDerivation.sol",
+          "line": 56
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Strings.sol",
+          "line": 43
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Strings.sol",
+          "line": 73
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Strings.sol",
+          "line": 130
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/Strings.sol",
+          "line": 134
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Strings.sol",
+          "line": 367
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/Strings.sol",
+          "line": 439
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/Strings.sol",
+          "line": 471
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/ECDSA.sol",
+          "line": 149
+        },
+        {
+          "rule": "IS010",
+          "severity": "high",
+          "title": "ecrecover without nonce or deadline",
+          "file": "contracts/utils/cryptography/ECDSA.sol",
+          "line": 190
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/MerkleProof.sol",
+          "line": 59
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/MerkleProof.sol",
+          "line": 96
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/MerkleProof.sol",
+          "line": 124
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/MerkleProof.sol",
+          "line": 161
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/MerkleProof.sol",
+          "line": 241
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/MerkleProof.sol",
+          "line": 327
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/MerkleProof.sol",
+          "line": 411
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/MerkleProof.sol",
+          "line": 497
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/P256.sol",
+          "line": 336
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/RSA.sol",
+          "line": 54
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/SignatureChecker.sol",
+          "line": 178
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/TrieProof.sol",
+          "line": 115
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/draft-ERC7739Utils.sol",
+          "line": 73
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/draft-ERC7739Utils.sol",
+          "line": 184
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/draft-ERC7739Utils.sol",
+          "line": 198
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/signers/MultiSignerERC7913.sol",
+          "line": 132
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/signers/MultiSignerERC7913.sol",
+          "line": 149
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/signers/MultiSignerERC7913.sol",
+          "line": 252
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/signers/MultiSignerERC7913.sol",
+          "line": 276
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/signers/MultiSignerERC7913Weighted.sol",
+          "line": 78
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/signers/MultiSignerERC7913Weighted.sol",
+          "line": 106
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/signers/MultiSignerERC7913Weighted.sol",
+          "line": 113
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/signers/MultiSignerERC7913Weighted.sol",
+          "line": 125
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/signers/MultiSignerERC7913Weighted.sol",
+          "line": 159
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/signers/MultiSignerERC7913Weighted.sol",
+          "line": 161
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/cryptography/signers/MultiSignerERC7913Weighted.sol",
+          "line": 199
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/cryptography/signers/MultiSignerERC7913Weighted.sol",
+          "line": 201
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/draft-InteroperableAddress.sol",
+          "line": 146
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/draft-InteroperableAddress.sol",
+          "line": 187
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/draft-InteroperableAddress.sol",
+          "line": 355
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/introspection/ERC165Checker.sol",
+          "line": 62
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/introspection/ERC165Checker.sol",
+          "line": 86
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 52
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 63
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 74
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 90
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 103
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 144
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 171
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 194
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 207
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 290
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 318
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 375
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 480
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 500
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 579
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 599
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 611
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 623
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 660
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/Math.sol",
+          "line": 681
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/SignedMath.sol",
+          "line": 20
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/math/SignedMath.sol",
+          "line": 56
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/DoubleEndedQueue.sol",
+          "line": 53
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/DoubleEndedQueue.sol",
+          "line": 79
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/DoubleEndedQueue.sol",
+          "line": 106
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/DoubleEndedQueue.sol",
+          "line": 133
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/DoubleEndedQueue.sol",
+          "line": 182
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/DoubleEndedQueue.sol",
+          "line": 223
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/DoubleEndedQueue.sol",
+          "line": 239
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/DoubleEndedQueue.sol",
+          "line": 269
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/EnumerableSet.sol",
+          "line": 221
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/EnumerableSet.sol",
+          "line": 973
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/EnumerableSet.sol",
+          "line": 1165
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/Heap.sol",
+          "line": 81
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/Heap.sol",
+          "line": 204
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/Heap.sol",
+          "line": 249
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/utils/structs/MerkleTree.sol",
+          "line": 219
+        }
+      ]
+    },
+    {
+      "name": "solady",
+      "title": "Solady",
+      "url": "https://github.com/Vectorized/solady.git",
+      "commit": "017c8fcfb811e944408787e1b983f545039630da",
+      "license": "MIT",
+      "scan_paths": [
+        "src"
+      ],
+      "exclude": [],
+      "files": 114,
+      "lines": 53292,
+      "by_rule": {
+        "IS003": 2,
+        "IS005": 107,
+        "IS007": 7,
+        "IS008": 3,
+        "IS011": 21
+      },
+      "by_severity": {
+        "medium": 117,
+        "critical": 21,
+        "high": 2
+      },
+      "findings": [
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/accounts/ERC1271.sol",
+          "line": 34
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/accounts/ERC4337.sol",
+          "line": 77
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/accounts/ERC7821.sol",
+          "line": 151
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/accounts/ERC7821.sol",
+          "line": 197
+        },
+        {
+          "rule": "IS003",
+          "severity": "high",
+          "title": "tx.origin authorization",
+          "file": "src/accounts/Timelock.sol",
+          "line": 127
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/accounts/Timelock.sol",
+          "line": 166
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/accounts/Timelock.sol",
+          "line": 299
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "src/accounts/Timelock.sol",
+          "line": 361
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/accounts/ext/ithaca/ERC7821.sol",
+          "line": 226
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/accounts/ext/ithaca/ERC7821.sol",
+          "line": 296
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/accounts/ext/ithaca/ERC7821.sol",
+          "line": 315
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "src/auth/EnumerableRoles.sol",
+          "line": 76
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/auth/EnumerableRoles.sol",
+          "line": 76
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/auth/Ownable.sol",
+          "line": 193
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "src/auth/TimedRoles.sol",
+          "line": 84
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/auth/TimedRoles.sol",
+          "line": 84
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "src/tokens/ERC1155.sol",
+          "line": 162
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/tokens/ERC1155.sol",
+          "line": 162
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/tokens/ERC4626.sol",
+          "line": 310
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/tokens/ERC4626.sol",
+          "line": 392
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "src/tokens/ERC6909.sol",
+          "line": 317
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/tokens/ERC6909.sol",
+          "line": 317
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "src/tokens/ERC721.sol",
+          "line": 225
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/tokens/ERC721.sol",
+          "line": 225
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "src/tokens/ext/zksync/ERC1155.sol",
+          "line": 160
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/tokens/ext/zksync/ERC1155.sol",
+          "line": 160
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "src/tokens/ext/zksync/ERC721.sol",
+          "line": 223
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/tokens/ext/zksync/ERC721.sol",
+          "line": 223
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/BlockHashLib.sol",
+          "line": 47
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/DateTimeLib.sol",
+          "line": 110
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/DateTimeLib.sol",
+          "line": 138
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/DateTimeLib.sol",
+          "line": 159
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/DateTimeLib.sol",
+          "line": 194
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/DateTimeLib.sol",
+          "line": 243
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/DateTimeLib.sol",
+          "line": 250
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/DateTimeLib.sol",
+          "line": 482
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/DateTimeLib.sol",
+          "line": 489
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/DateTimeLib.sol",
+          "line": 496
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/utils/ERC1967Factory.sol",
+          "line": 105
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/utils/ERC1967Factory.sol",
+          "line": 112
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 208
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 360
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 861
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 876
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 1070
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 1077
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 1084
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 1091
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 1190
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 1209
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 1228
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 1235
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 1242
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 1249
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 1256
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/FixedPointMathLib.sol",
+          "line": 1263
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "src/utils/JSONParserLib.sol",
+          "line": 209
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/LibBit.sol",
+          "line": 157
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/LibBit.sol",
+          "line": 173
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/LibBit.sol",
+          "line": 181
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/LibBit.sol",
+          "line": 189
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/LibBitmap.sol",
+          "line": 150
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/LibMap.sol",
+          "line": 108
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/LibMap.sol",
+          "line": 171
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/LibMap.sol",
+          "line": 185
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/LibMap.sol",
+          "line": 265
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/LibStorage.sol",
+          "line": 49
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/LibString.sol",
+          "line": 165
+        },
+        {
+          "rule": "IS003",
+          "severity": "high",
+          "title": "tx.origin authorization",
+          "file": "src/utils/Lifebuoy.sol",
+          "line": 124
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/utils/Lifebuoy.sol",
+          "line": 133
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/utils/Lifebuoy.sol",
+          "line": 150
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/utils/Lifebuoy.sol",
+          "line": 171
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/utils/Lifebuoy.sol",
+          "line": 195
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/utils/Lifebuoy.sol",
+          "line": 223
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/MerkleTreeLib.sol",
+          "line": 87
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/RedBlackTreeLib.sol",
+          "line": 147
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 212
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 220
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 228
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 236
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 244
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 252
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 260
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 268
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 276
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 284
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 292
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 300
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 308
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 316
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 324
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 332
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 340
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 348
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 356
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 364
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 372
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 380
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 388
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 396
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 404
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 412
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 420
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 428
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 436
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 444
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/SafeCastLib.sol",
+          "line": 452
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/utils/UUPSUpgradeable.sol",
+          "line": 69
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 208
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 352
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 831
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 846
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 1014
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 1021
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 1028
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 1035
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 1134
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 1153
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 1172
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 1179
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 1186
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 1193
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 1200
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/FixedPointMathLib.sol",
+          "line": 1207
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/LibBit.sol",
+          "line": 126
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/LibBit.sol",
+          "line": 149
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/LibBit.sol",
+          "line": 157
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/clz/LibBit.sol",
+          "line": 165
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/utils/ext/zksync/ERC1967Factory.sol",
+          "line": 140
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "src/utils/ext/zksync/ERC1967Factory.sol",
+          "line": 148
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/g/BlockHashLib.sol",
+          "line": 51
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "src/utils/g/JSONParserLib.sol",
+          "line": 213
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/g/LibBitmap.sol",
+          "line": 154
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/g/LibMap.sol",
+          "line": 117
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/g/LibMap.sol",
+          "line": 180
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/g/LibMap.sol",
+          "line": 194
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/g/LibMap.sol",
+          "line": 274
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/g/LibStorage.sol",
+          "line": 54
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/g/LibString.sol",
+          "line": 169
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "src/utils/g/RedBlackTreeLib.sol",
+          "line": 151
+        }
+      ]
+    },
+    {
+      "name": "seaport",
+      "title": "Seaport (OpenSea)",
+      "url": "https://github.com/ProjectOpenSea/seaport.git",
+      "commit": "cb29ff3fe46784761669a02daa7c990e3eb969a1",
+      "license": "MIT",
+      "scan_paths": [
+        "contracts"
+      ],
+      "exclude": [
+        "contracts/test/"
+      ],
+      "files": 48,
+      "lines": 10211,
+      "by_rule": {
+        "IS005": 31,
+        "IS008": 45,
+        "IS011": 2
+      },
+      "by_severity": {
+        "medium": 76,
+        "critical": 2
+      },
+      "findings": [
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 21
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 39
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 63
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 112
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 152
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 208
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 256
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 302
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 344
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 385
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 410
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 436
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 459
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 477
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 513
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 549
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 583
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 611
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 641
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 663
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/ArrayHelpers.sol",
+          "line": 682
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/SeaportRouter.sol",
+          "line": 106
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/SeaportRouter.sol",
+          "line": 149
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/SeaportRouter.sol",
+          "line": 191
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/TransferHelper.sol",
+          "line": 135
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/TransferHelper.sol",
+          "line": 296
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/SeaportNavigator.sol",
+          "line": 87
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/CriteriaHelperLib.sol",
+          "line": 58
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/CriteriaHelperLib.sol",
+          "line": 81
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/CriteriaHelperLib.sol",
+          "line": 93
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/CriteriaHelperLib.sol",
+          "line": 112
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/HelperItemLib.sol",
+          "line": 140
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/HelperItemLib.sol",
+          "line": 180
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/navigator/lib/MerkleLib.sol",
+          "line": 63
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/navigator/lib/MerkleLib.sol",
+          "line": 112
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/navigator/lib/MerkleLib.sol",
+          "line": 138
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/navigator/lib/MerkleLib.sol",
+          "line": 193
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorAdvancedOrderLib.sol",
+          "line": 39
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorAdvancedOrderLib.sol",
+          "line": 55
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorAdvancedOrderLib.sol",
+          "line": 72
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorAdvancedOrderLib.sol",
+          "line": 131
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorAdvancedOrderLib.sol",
+          "line": 171
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorAdvancedOrderLib.sol",
+          "line": 265
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorAdvancedOrderLib.sol",
+          "line": 277
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorAdvancedOrderLib.sol",
+          "line": 283
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorRequestValidatorLib.sol",
+          "line": 36
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorSeaportValidatorLib.sol",
+          "line": 27
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorSuggestedActionLib.sol",
+          "line": 110
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorSuggestedActionLib.sol",
+          "line": 358
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorSuggestedActionLib.sol",
+          "line": 373
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorSuggestedActionLib.sol",
+          "line": 388
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorSuggestedActionLib.sol",
+          "line": 393
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/NavigatorSuggestedActionLib.sol",
+          "line": 403
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/OrderAvailabilityLib.sol",
+          "line": 67
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/OrderStructureLib.sol",
+          "line": 218
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/OrderStructureLib.sol",
+          "line": 283
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/OrderStructureLib.sol",
+          "line": 312
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/OrderStructureLib.sol",
+          "line": 345
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/OrderStructureLib.sol",
+          "line": 367
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/OrderStructureLib.sol",
+          "line": 396
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/OrderStructureLib.sol",
+          "line": 415
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/OrderStructureLib.sol",
+          "line": 490
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/navigator/lib/OrderStructureLib.sol",
+          "line": 504
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/order-validator/SeaportValidator.sol",
+          "line": 559
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/order-validator/SeaportValidator.sol",
+          "line": 567
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/order-validator/lib/ConsiderationTypeHashes.sol",
+          "line": 233
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/order-validator/lib/ErrorsAndWarnings.sol",
+          "line": 261
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/order-validator/lib/ErrorsAndWarnings.sol",
+          "line": 264
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/order-validator/lib/ErrorsAndWarnings.sol",
+          "line": 277
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/order-validator/lib/Murky.sol",
+          "line": 25
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/order-validator/lib/Murky.sol",
+          "line": 329
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/order-validator/lib/Murky.sol",
+          "line": 361
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/order-validator/lib/Murky.sol",
+          "line": 371
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/helpers/order-validator/lib/ReadOnlyOrderValidator.sol",
+          "line": 107
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/order-validator/lib/SeaportValidatorHelper.sol",
+          "line": 225
+        },
+        {
+          "rule": "IS008",
+          "severity": "medium",
+          "title": "unbounded loop over a growable array",
+          "file": "contracts/helpers/order-validator/lib/SeaportValidatorTypes.sol",
+          "line": 500
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/zones/PausableZone.sol",
+          "line": 125
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/zones/PausableZoneController.sol",
+          "line": 125
+        }
+      ]
+    },
+    {
+      "name": "erc721a",
+      "title": "ERC721A (Chiru Labs)",
+      "url": "https://github.com/chiru-labs/ERC721A.git",
+      "commit": "338e327ae4abb18b3f1a37e364894625a6ea2778",
+      "license": "MIT",
+      "scan_paths": [
+        "contracts"
+      ],
+      "exclude": [
+        "contracts/mocks/"
+      ],
+      "files": 18,
+      "lines": 2572,
+      "by_rule": {
+        "IS005": 16,
+        "IS007": 1,
+        "IS011": 3
+      },
+      "by_severity": {
+        "medium": 17,
+        "critical": 3
+      },
+      "findings": [
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 197
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 211
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 411
+        },
+        {
+          "rule": "IS007",
+          "severity": "medium",
+          "title": "address setter without zero-address check",
+          "file": "contracts/ERC721A.sol",
+          "line": 503
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/ERC721A.sol",
+          "line": 503
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 620
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 757
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 850
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 960
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 1039
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 1086
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 1132
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 1195
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 1301
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 1338
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/ERC721A.sol",
+          "line": 1370
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/extensions/ERC4907A.sol",
+          "line": 36
+        },
+        {
+          "rule": "IS011",
+          "severity": "critical",
+          "title": "sensitive function without access control",
+          "file": "contracts/extensions/ERC721ABurnable.sol",
+          "line": 23
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/extensions/ERC721AQueryable.sol",
+          "line": 47
+        },
+        {
+          "rule": "IS005",
+          "severity": "medium",
+          "title": "unchecked arithmetic block",
+          "file": "contracts/extensions/ERC721AQueryable.sol",
+          "line": 150
+        }
+      ]
+    }
+  ]
+}

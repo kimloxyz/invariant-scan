@@ -1,0 +1,15 @@
+# Copy to invariant-scan.toml in the directory you run from (auto-discovered),
+# or pass --config <path>. --no-config ignores it. Every key is optional;
+# with none of them the scanner behaves exactly as unconfigured.
+#
+# Inline alternative, in the Solidity itself:
+#   x.call("");  // invariant-scan: ignore IS001
+#   // invariant-scan: ignore-next-line IS001 IS002
+#   // invariant-scan: ignore-file IS005
+# No rule ids listed means all rules on that line / file.
+
+[scan]
+# ignore_rules = ["IS005"]              # drop these rules entirely
+# ignore_paths = ["test/*", "*/mocks/*"]  # fnmatch globs; files not scanned
+# min_severity = "medium"               # info|low|medium|high|critical
+# fail_on = "high"                      # default for --fail-on (CLI wins)
