@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "invariant-scan"
+version = "0.2.0"
+description = "Foundry invariant tests generated from your Solidity contract"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = []
+
+# The pre-commit hook runs this console script. language: python, not
+# language: script, on purpose: a script hook needs its executable bit
+# preserved in git, and our first GitHub sync (a text snapshot) dropped
+# every file mode. CI run #1 caught it. A console script has no mode
+# to lose.
+[project.scripts]
+invariant-scan = "invariant_scan:main"
+
+[tool.setuptools]
+py-modules = ["invariant_scan", "invariant_generator", "invariant_scan_mcp"]

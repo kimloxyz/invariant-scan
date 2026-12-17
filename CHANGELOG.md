@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased
+
+- **CI run #1 fixes**: browser parity and action smoke passed on
+  GitHub; the test matrix failed on every Python. The pre-commit
+  script's executable bit had been dropped by the text-snapshot
+  sync (1 failure, 2 PermissionErrors, reproduced in a clean
+  644-only copy), and Python 3.10 was in the matrix while
+  `invariant_scan.py` imports `tomllib` (3.11+). Hook is now
+  `language: python` with a console script (`pyproject.toml`, no
+  dependencies, `requires-python >=3.11`); the workflow matrix
+  needs 3.10 -> 3.11 to match.
+
 ## 0.2.0 — 2026-12-18
 
 The whole core, built in a day (see JOURNEY.md for why the six-season

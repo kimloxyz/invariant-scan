@@ -85,6 +85,8 @@ better guide to what a first run on real code feels like today.
 
 ## Quickstart
 
+Python >= 3.11 (config parsing uses `tomllib`), standard library only.
+
 ```bash
 git clone https://github.com/kimloxyz/invariant-scan
 cd invariant-scan
@@ -184,7 +186,12 @@ produces 0. New rules only get built when a generated test needs one.
   is lost and they are explicitly not covered yet.
 - MCP `generate_tests` assumes the suite lands in `test/` and the
   contract at `src/<filename>`; fix that one import line otherwise.
-- CI/Action/pre-commit are locally tested, never yet run by GitHub.
+- CI run #1 on GitHub: browser parity and the action smoke job
+  passed; the test matrix failed. Two real causes, both ours: the
+  pre-commit script had lost its executable bit in a text-snapshot
+  sync, and the matrix claimed Python 3.10 while config parsing
+  needs `tomllib` (3.11+). The hook is a console script now and
+  3.11 is the stated floor; green gets claimed when a run is green.
   No external users, no issues from strangers, no bug caught that we
   didn't plant. None of that gets claimed before it happens.
 

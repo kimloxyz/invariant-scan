@@ -9,6 +9,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -93,15 +94,38 @@ class TestActionRunner(unittest.TestCase):
 
 class TestPreCommitHook(unittest.TestCase):
     def hook(self, *args, cwd=ROOT):
-        return subprocess.run([str(ROOT / "scripts/pre-commit-invariant-scan"),
-                               *args], capture_output=True, text=True, cwd=cwd)
+        # What the installed `invariant-scan` console script runs:
+        # invariant_scan:main, with the package importable and the
+        # working directory somewhere else entirely. PYTHONPATH stands
+        # in for the install; no executable bit is involved anywhere.
+        env = dict(os.environ, PYTHONPATH=str(ROOT))
+        return subprocess.run([sys.executable, "-m", "invariant_scan", *args],
+                              capture_output=True, text=True, cwd=cwd, env=env)
 
-    def test_hook_is_executable(self):
-        self.assertTrue(os.access(ROOT / "scripts/pre-commit-invariant-scan",
-                                  os.X_OK))
+    def test_hook_needs_no_executable_bit(self):
+        # CI run #1: the hook was language: script, the text-snapshot
+        # sync dropped every file mode, and three tests died with
+        # PermissionError on a runner that had done nothing wrong.
+        # The hook is a console script now; pin that down.
+        manifest = (ROOT / ".pre-commit-hooks.yaml").read_text()
+        self.assertIn("language: python", manifest)
+        self.assertIn("entry: invariant-scan", manifest)
+        project = tomllib.loads((ROOT / "pyproject.toml").read_text())
+        self.assertEqual(project["project"]["scripts"]["invariant-scan"],
+                         "invariant_scan:main")
+        self.assertEqual(project["project"]["dependencies"], [])
+        # tomllib (config parsing) is 3.11+; claiming 3.10 in CI was
+        # the other half of run #1.
+        self.assertEqual(project["project"]["requires-python"], ">=3.11")
+        # The old shell wrapper still works when called through sh,
+        # for anyone wiring it up by hand -- mode or no mode.
+        proc = subprocess.run(
+            ["sh", str(ROOT / "scripts/pre-commit-invariant-scan"),
+             "examples/Safe.sol"], capture_output=True, text=True, cwd=ROOT)
+        self.assertEqual(proc.returncode, 0)
 
     def test_hook_works_from_another_repo(self):
-        """pre-commit runs the script from the clone, cwd = user's repo."""
+        """pre-commit runs the installed script, cwd = user's repo."""
         with tempfile.TemporaryDirectory() as tmp:
             contract = Path(tmp) / "Vault.sol"
             contract.write_text(

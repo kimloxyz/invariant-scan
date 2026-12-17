@@ -1,15 +1,18 @@
 # Hook manifest: what other repos get when they point pre-commit at this one.
-# language: script, because there is no package to install -- the scanner is
-# one standard-library Python file. Needs python3 on PATH (or $PYTHON set),
-# and scripts/pre-commit-invariant-scan must stay executable in git.
+# language: python: pre-commit installs the package from pyproject.toml
+# (standard library only, no dependencies) and runs the invariant-scan
+# console script. Not language: script -- that needs an executable bit
+# preserved in git, which a text-snapshot sync silently dropped once.
+# CI run #1 failed on exactly that; a console script has no mode to lose.
+# Needs Python >= 3.11 (tomllib, for invariant-scan.toml).
 - id: invariant-scan
   name: invariant-scan
   description: >-
     Flag Solidity risk shapes and the invariant each one threatens.
     Pattern scanner, not an audit. Fails on high or worse by default;
     override with args: [--fail-on, medium].
-  entry: scripts/pre-commit-invariant-scan
-  language: script
+  entry: invariant-scan
+  language: python
   files: \.sol$
   # The scanner takes every file at once and reports them together.
   require_serial: true

@@ -120,8 +120,12 @@ private repos. On public repos it is free.
 Copy `.pre-commit-config.example.yaml` into your repo as
 `.pre-commit-config.yaml`, pin `rev` to a tag or full SHA you have
 looked at, and run `pre-commit install`. The hook is
-`language: script` — there is no package to build — so it needs
-`python3` on PATH (or `$PYTHON` set). It runs on staged `.sol` files,
+`language: python`: pre-commit installs the package from
+`pyproject.toml` (standard library only, no dependencies, Python
+>= 3.11) and runs the `invariant-scan` console script. It was
+`language: script` until CI run #1, when a text-snapshot sync turned
+out to have dropped the script's executable bit; a console script
+has no mode to lose. It runs on staged `.sol` files,
 fails on high or worse by default, and takes
 `args: [--fail-on, medium]` to tighten that.
 
@@ -130,7 +134,8 @@ on purpose and would fail every commit.
 
 ## This repo's CI
 
-`.github/workflows/ci.yml`: unit tests on Python 3.10 / 3.12 / 3.13
+`.github/workflows/ci.yml`: unit tests on Python 3.11 / 3.12 / 3.13 (3.11 is the floor:
+config parsing uses `tomllib`)
 (including the MCP handshake and action runner tests), the example
 expectations in `scripts/check_examples.py` (Vulnerable 13 findings —
 4 critical, 6 high, 3 medium — Safe 0, exit codes 1 / 0 / 2), browser
