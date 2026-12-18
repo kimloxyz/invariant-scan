@@ -44,8 +44,9 @@ the landing before it is real.
   record: lending fixed price, no liquidation; bridge trusted
   relayer, no proofs.
 - [x] **MCP + CI**: read-only stdio server, 4 tools including real
-  `generate_tests`; Action + SARIF, pre-commit, repo CI.
-  **Unverified on real GitHub runners** — that checkbox is below.
+  `generate_tests`; Action + SARIF, pre-commit, repo CI. Verified
+  green on GitHub runners 2026-12-18, run #3 (Python 3.11/3.12/3.13,
+  browser parity, the Action itself).
 - [x] **Site**: browser detector at parity (13/0), copy-sketch,
   counts-only share, 9-finding challenge with a 0-finding solution.
 - [x] **First corpus, and the bad news**: 110,351 lines of
@@ -83,9 +84,11 @@ Order is by evidence value. Every item ends with a published number.
    much `assembly {` was skipped. Corpus diff published per session.
    The report predicts single-digit findings after this; prediction
    is not a result until the re-run says so.
-3. [ ] **CI actually runs** — push, watch GitHub runners, fix what
-   local testing missed, report the first green (or red) run plainly.
-   No badge before this.
+3. [x] **CI actually runs** — done 2026-12-18, green on run #3.
+   Run #1 caught two real things local testing missed: the
+   text-snapshot sync dropped the pre-commit script's executable bit,
+   and Python 3.10 was in the matrix while the scanner needs
+   `tomllib` (3.11+). Both fixed at the cause, no tests skipped.
 4. [ ] **Labelled vulnerable corpus = recall.** Intentionally
    vulnerable teaching repos and/or pre-fix exploit versions,
    licenses verified first, plus an AMM so IS006 stops being untested.

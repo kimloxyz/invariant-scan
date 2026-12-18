@@ -47,8 +47,9 @@ What exists and runs today:
   (suite returned as text, nothing written). See
   [`INTEGRATIONS.md`](INTEGRATIONS.md).
 - **CI pieces** — GitHub Action (`action.yml`, SARIF), pre-commit
-  hook, this repo's workflow. **Unverified on real GitHub runners**;
-  tested locally only. First green run will be reported when it happens.
+  hook, this repo's workflow. Verified on GitHub runners 2026-12-18
+  (run #3): tests on Python 3.11/3.12/3.13, browser-scanner parity,
+  and the Action itself all passed.
 - **Browser detector** — same 11 rules in JS, parity-tested, with a
   fix-it challenge. `site/`.
 
@@ -128,8 +129,8 @@ MCP (any client that takes `mcpServers`; full notes in INTEGRATIONS.md):
 python3 scripts/mcp_demo.py   # real handshake, no client needed
 ```
 
-GitHub Action — pin a full SHA you have reviewed, not a moving ref;
-and note it has not run on a GitHub runner yet:
+GitHub Action — pin a full SHA you have reviewed, not a moving ref.
+It ran green on GitHub runners in CI run #3 (2026-12-18):
 
 ```yaml
 - uses: actions/checkout@v4
@@ -191,7 +192,7 @@ produces 0. New rules only get built when a generated test needs one.
   pre-commit script had lost its executable bit in a text-snapshot
   sync, and the matrix claimed Python 3.10 while config parsing
   needs `tomllib` (3.11+). The hook is a console script now and
-  3.11 is the stated floor; green gets claimed when a run is green.
+  3.11 is the stated floor; run #3 (2026-12-18) is green.
   No external users, no issues from strangers, no bug caught that we
   didn't plant. None of that gets claimed before it happens.
 

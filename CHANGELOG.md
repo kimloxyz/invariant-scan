@@ -10,7 +10,10 @@
   `invariant_scan.py` imports `tomllib` (3.11+). Hook is now
   `language: python` with a console script (`pyproject.toml`, no
   dependencies, `requires-python >=3.11`); the workflow matrix
-  needs 3.10 -> 3.11 to match.
+  is 3.11/3.12/3.13 to match.
+- **CI green**: run #3 on GitHub runners, 2026-12-18. Test matrix
+  (3.11/3.12/3.13), browser-scanner parity, and the Action itself
+  all passed. README and ROADMAP no longer claim CI is unverified.
 
 ## 0.2.0 — 2026-12-18
 

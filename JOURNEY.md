@@ -108,3 +108,15 @@ status. First session of each month also writes a monthly recap entry.
   weekly `/invariants/` pages, a bug gallery, an agent demo, and
   trying to earn one real user. Code was a day. This part won't be,
   and that is the honest story.
+
+### Day 1, CI actually ran
+
+- Correction to the entry above: CI has now run on GitHub runners
+  and is green, run #3 on 2026-12-18 (Python 3.11/3.12/3.13,
+  browser-scanner parity, the Action itself). Run #1 failed for two
+  real reasons local testing missed: the sync dropped the pre-commit
+  script's executable bit, and Python 3.10 was in the matrix while
+  the scanner imports `tomllib`. Fixed at the cause, no tests
+  skipped to go green. README and ROADMAP updated to match; they
+  still said "unverified" after the green run, which is its own
+  kind of false claim.
